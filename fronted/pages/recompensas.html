@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <!-- Adaptación a dispositivos móviles -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>COFFI | Recompensas</title>
+
+    <!-- Estilos generales del dashboard -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- Estilos específicos de recompensas -->
+    <link rel="stylesheet" href="../css/recompensas.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =====================================
+             1. MENÚ LATERAL
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <!-- Logo original de COFFI -->
+            <div class="sidebar-logo">
+
+                <img src="../assets/images/logo-coffi.png"
+                     alt="Logo COFFI">
+
+                <h2>COFFI</h2>
+
+            </div>
+
+            <!-- Información del estudiante -->
+            <div class="student-sidebar">
+
+                <div class="student-avatar">
+                    <span>👤</span>
+                </div>
+
+                <div class="student-info">
+
+                    <h3>Estudiante</h3>
+
+                    <p>
+                        Instituto Tecnológico de Aguascalientes
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Navegación principal -->
+            <nav class="sidebar-navigation">
+
+                <p class="menu-title">MENÚ PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="historial.html" class="menu-item">
+                    <span class="menu-icon">🧾</span>
+                    <span>Historial</span>
+                </a>
+
+                <a href="recompensas.html"
+                   class="menu-item active"
+                   aria-current="page">
+
+                    <span class="menu-icon">🎁</span>
+                    <span>Recompensas</span>
+
+                </a>
+
+                <a href="cafeterias.html" class="menu-item">
+                    <span class="menu-icon">☕</span>
+                    <span>Cafeterías</span>
+                </a>
+
+                <a href="perfil.html" class="menu-item">
+
+                    <span class="menu-icon">👤</span>
+
+                    <span>Mi perfil</span>
+
+                </a>
+
+            </nav>
+
+            <!-- Cerrar sesión -->
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="menu-item">
+
+                    <span class="menu-icon">🚪</span>
+                    <span>Cerrar sesión</span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             2. CONTENIDO PRINCIPAL
+        ====================================== -->
+
+        <main class="main-content rewards-page">
+
+            <!-- Encabezado de la pantalla -->
+            <header class="dashboard-header">
+
+                <div class="welcome-text">
+
+                    <h1>Mis recompensas</h1>
+
+                    <p>
+                        ¡Convierte tus granos de café
+                        en recompensas!
+                    </p>
+
+                </div>
+
+                <div class="header-date">
+
+                    <span>🎁</span>
+
+                    <p>¡Cada punto cuenta!</p>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 3. SALDO DE PUNTOS DISPONIBLES
+            ====================================== -->
+
+            <section class="rewards-balance">
+
+                <article class="stat-card points-card">
+
+                    <!-- Icono original de grano de café -->
+                    <div class="stat-icon bean-icon"
+                         aria-label="Grano de café">
+
+                        <span class="bean-art"></span>
+
+                    </div>
+
+                    <div class="stat-information">
+
+                        <p>Puntos disponibles</p>
+
+                        <h2 id="availablePoints">0</h2>
+
+                        <span>
+                            Utiliza tus puntos para obtener recompensas
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 4. INFORMACIÓN DE ACUMULACIÓN
+            ====================================== -->
+
+            <section class="rewards-information">
+
+                <div class="rewards-info-icon">☕</div>
+
+                <div>
+
+                    <h3>¡Cada compra te acerca a una recompensa!</h3>
+
+                    <p>
+                        Por cada $10 MXN de compra obtienes
+                        1 punto COFFI. Las fracciones de puntos
+                        también se acumulan.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 5. CATÁLOGO DE RECOMPENSAS
+            ====================================== -->
+
+            <section class="rewards-section">
+
+                <div class="section-heading rewards-heading">
+
+                    <div>
+
+                        <h2>Recompensas disponibles</h2>
+
+                        <p class="rewards-description">
+                            Descubre lo que puedes obtener
+                            con tus puntos COFFI.
+                        </p>
+
+                    </div>
+
+                    <!-- Filtro por cafetería -->
+                    <div class="rewards-filter">
+
+                        <label for="cafeteriaFilter">
+                            Cafetería:
+                        </label>
+
+                        <select id="cafeteriaFilter">
+
+                            <option value="all">
+                                Todas
+                            </option>
+
+                            <option value="ita1">
+                                Cafetería ITA 1
+                            </option>
+
+                            <option value="ita2">
+                                Cafetería ITA 2
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!--
+                    JavaScript generará las tarjetas
+                    de recompensas automáticamente.
+                -->
+
+                <div class="rewards-grid" id="rewardsList">
+
+                </div>
+
+                <!-- Mensaje cuando no existan recompensas -->
+                <div class="rewards-empty"
+                     id="emptyRewards"
+                     hidden>
+
+                    <div class="empty-icon">🎁</div>
+
+                    <h3>No hay recompensas disponibles</h3>
+
+                    <p>
+                        Pronto podrás disfrutar de nuevas recompensas.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 6. HISTORIAL DE CANJES
+            ====================================== -->
+
+            <section class="activity-section">
+
+                <div class="section-heading">
+
+                    <h2>Mis canjes</h2>
+
+                </div>
+
+                <!-- Aquí aparecerán los canjes realizados -->
+                <div class="redemption-list"
+                     id="redemptionList">
+
+                </div>
+
+                <!-- Mensaje inicial sin canjes -->
+                <div class="activity-empty"
+                     id="emptyRedemptions">
+
+                    <div class="empty-icon">🎁</div>
+
+                    <h3>Aún no has realizado canjes</h3>
+
+                    <p>
+                        Cuando utilices tus puntos para obtener
+                        una recompensa, aparecerá aquí.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 7. PIE DE PÁGINA
+            ====================================== -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    COFFI © 2026 | Sistema de fidelización
+                </p>
+
+                <p>
+                    Hecho para la comunidad del ITA ☕
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+<!-- =====================================
+     VENTANA DE CONFIRMACIÓN DE CANJE
+====================================== -->
+
+<dialog class="coffi-modal"
+        id="confirmRewardModal"
+        aria-labelledby="confirmModalTitle">
+
+    <div class="coffi-modal-content">
+
+        <!-- Botón para cerrar la ventana -->
+
+        <button type="button"
+                class="modal-close"
+                id="closeConfirmModal"
+                aria-label="Cerrar ventana">
+
+            &times;
+
+        </button>
+
+
+        <!-- Mascota original de COFFI -->
+
+        <div class="modal-mascot-container">
+
+            <img src="../assets/images/coffi-ilustracion.png"
+                 alt="Mascota original de COFFI"
+                 class="modal-mascot">
+
+        </div>
+
+
+        <!-- Título y mensaje de confirmación -->
+
+        <h2 class="modal-title" id="confirmModalTitle">
+
+            ¡Es hora de consentirte!
+
+        </h2>
+
+        <p class="modal-description">
+
+            Tus granos de café tienen recompensa.
+            ¿Vamos por algo delicioso?
+
+        </p>
+
+
+        <!-- =====================================
+             INFORMACIÓN DE LA RECOMPENSA
+        ====================================== -->
+
+        <div class="modal-reward-summary">
+
+            <div class="modal-product">
+
+                <!-- Icono del producto seleccionado -->
+
+                <div class="modal-product-icon"
+                     id="confirmRewardIcon"
+                     aria-hidden="true">
+
+                    ☕
+
+                </div>
+
+                <!-- Nombre y cafetería -->
+
+                <div class="modal-product-information">
+
+                    <h3 id="confirmRewardName">
+
+                        Café americano
+
+                    </h3>
+
+                    <p id="confirmRewardCafeteria">
+
+                        Cafetería ITA 1
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-divider"></div>
+
+
+            <!-- Saldo actual -->
+
+            <div class="modal-balance-row">
+
+                <span>Saldo actual</span>
+
+                <strong id="confirmCurrentPoints">
+
+                    0 puntos
+
+                </strong>
+
+            </div>
+
+
+            <!-- Costo de la recompensa -->
+
+            <div class="modal-balance-row">
+
+                <span>Costo del canje</span>
+
+                <strong class="modal-points-cost"
+                        id="confirmRewardCost">
+
+                    0 puntos
+
+                </strong>
+
+            </div>
+
+
+            <div class="modal-divider"></div>
+
+
+            <!-- Saldo después del canje -->
+
+            <div class="modal-balance-row remaining-balance">
+
+                <span>Saldo restante</span>
+
+                <strong id="confirmRemainingPoints">
+
+                    0 puntos
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ANIMACIÓN D: TRANSFORMACIÓN DE PUNTOS
+        ====================================== -->
+
+        <div class="points-transformation"
+             id="pointsTransformation"
+             aria-hidden="true"
+             hidden>
+
+            <!-- Granos que viajarán hacia la recompensa -->
+
+            <div class="transformation-beans">
+
+                <span class="animated-bean"></span>
+                <span class="animated-bean"></span>
+                <span class="animated-bean"></span>
+                <span class="animated-bean"></span>
+                <span class="animated-bean"></span>
+
+            </div>
+
+            <!-- Producto que recibe los puntos -->
+
+            <div class="transformation-product"
+                 id="transformationProduct">
+
+                ☕
+
+            </div>
+
+        </div>
+
+
+        <!-- Mensaje durante el procesamiento -->
+
+        <p class="modal-processing-message"
+           id="modalProcessingMessage"
+           role="status"
+           hidden>
+
+            ¡Estamos preparando tu recompensa!
+
+        </p>
+
+
+        <!-- =====================================
+             BOTONES DE CONFIRMACIÓN
+        ====================================== -->
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="modal-primary-button"
+                    id="confirmRedeemButton">
+
+                ¡Quiero mi recompensa!
+
+            </button>
+
+            <button type="button"
+                    class="modal-secondary-button"
+                    id="cancelRedeemButton">
+
+                Quizá después
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+
+<!-- =====================================
+     VENTANA DE CANJE EXITOSO
+====================================== -->
+
+<dialog class="coffi-modal success-modal"
+        id="successRewardModal"
+        aria-labelledby="successModalTitle">
+
+    <div class="coffi-modal-content">
+
+
+        <!-- =====================================
+             ANIMACIÓN A: LLUVIA DE GRANOS DE CAFÉ
+        ====================================== -->
+
+        <div class="coffee-confetti"
+             id="coffeeConfetti"
+             aria-hidden="true">
+
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+            <span class="confetti-bean"></span>
+
+        </div>
+
+
+        <!-- =====================================
+             ANIMACIONES B Y E:
+             MASCOTA FELIZ Y DESTELLOS
+        ====================================== -->
+
+        <div class="celebration-container">
+
+            <!-- Destellos decorativos -->
+
+            <div class="celebration-sparkles"
+                 aria-hidden="true">
+
+                <span class="celebration-sparkle">✦</span>
+                <span class="celebration-sparkle">✧</span>
+                <span class="celebration-sparkle">✦</span>
+                <span class="celebration-sparkle">✧</span>
+                <span class="celebration-sparkle">✦</span>
+                <span class="celebration-sparkle">✧</span>
+
+            </div>
+
+            <!-- Mascota original con salto de alegría -->
+
+            <img src="../assets/images/coffi-ilustracion.png"
+                 alt="Mascota de COFFI celebrando tu recompensa"
+                 class="celebration-mascot">
+
+        </div>
+
+
+        <!-- Mensaje especial de celebración -->
+
+        <h2 class="modal-title success-title"
+            id="successModalTitle">
+
+            ¡Te lo ganaste!
+
+        </h2>
+
+        <p class="modal-description">
+
+            Cada granito cuenta, y hoy los tuyos
+            se convirtieron en algo delicioso.
+
+        </p>
+
+
+        <!-- =====================================
+             RECOMPENSA OBTENIDA
+        ====================================== -->
+
+        <div class="success-reward-summary">
+
+            <div class="success-product-icon"
+                 id="successRewardIcon"
+                 aria-hidden="true">
+
+                ☕
+
+            </div>
+
+            <h3 id="successRewardName">
+
+                Café americano
+
+            </h3>
+
+            <p id="successRewardCafeteria">
+
+                Cafetería ITA 1
+
+            </p>
+
+
+            <!-- Indicador de éxito -->
+
+            <div class="success-status">
+
+                <span class="success-check"
+                      aria-hidden="true">
+
+                    ✓
+
+                </span>
+
+                <span>¡Canje exitoso!</span>
+
+            </div>
+
+
+            <div class="modal-divider"></div>
+
+
+            <!-- Nuevo saldo -->
+
+            <p class="success-balance-label">
+
+                Tu nuevo saldo
+
+            </p>
+
+            <div class="success-balance">
+
+                <!-- Grano de café original -->
+
+                <div class="stat-icon bean-icon"
+                     aria-hidden="true">
+
+                    <span class="bean-art"></span>
+
+                </div>
+
+                <strong id="successRemainingPoints">
+
+                    0 puntos
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Identificar el canje como una simulación -->
+
+        <p class="demo-redemption-notice">
+
+            Canje de demostración.
+            No representa una entrega real de productos.
+
+        </p>
+
+
+        <!-- Mensaje de despedida -->
+
+        <p class="success-farewell">
+
+            ¡Nos vemos en tu próxima taza!
+
+        </p>
+
+
+        <!-- Botón para finalizar -->
+
+        <button type="button"
+                class="modal-primary-button"
+                id="finishRedeemButton">
+
+            ¡A disfrutar!
+
+        </button>
+
+    </div>
+
+</dialog>
+
+
+    <!-- =====================================
+         8. ARCHIVO JAVASCRIPT
+    ====================================== -->
+
+    <script src="../js/api.js"></script>
+    <script src="../js/sesion.js"></script>
+    <script src="../js/recompensas.js"></script>
+
+</body>
+</html>

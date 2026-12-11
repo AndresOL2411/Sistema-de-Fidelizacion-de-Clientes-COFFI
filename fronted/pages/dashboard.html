@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COFFI | Panel del estudiante</title>
+
+    <!-- Hoja de estilos del panel principal -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- Contenedor principal de toda la aplicación -->
+    <div class="dashboard-container">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+
+            <!-- Logo de COFFI -->
+            <div class="sidebar-logo">
+                <img src="../assets/images/logo-coffi.png" alt="Logo de COFFI">
+                <h2>COFFI</h2>
+            </div>
+
+            <!-- Información del estudiante -->
+            <div class="student-sidebar">
+                <div class="student-avatar">
+                    <!-- Espacio reservado para avatar -->
+                    <span>👤</span>
+                </div>
+
+                <div class="student-info">
+                    <h3>Estudiante</h3>
+                    <p>Instituto Tecnológico de Aguascalientes</p>
+                </div>
+            </div>
+
+            <!-- Navegación principal -->
+            <nav class="sidebar-navigation">
+
+                <p class="menu-title">MENÚ PRINCIPAL</p>
+
+                <a href="#" class="menu-item active">
+                    <span class="menu-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="historial.html" class="menu-item">
+                    <span class="menu-icon">🧾</span>
+                    <span>Historial</span>
+                </a>
+
+                <a href="recompensas.html" class="menu-item">
+                    <span class="menu-icon">🎁</span>
+                    <span>Recompensas</span>
+                </a>
+
+                <a href="cafeterias.html" class="menu-item">
+                    <span class="menu-icon">☕</span>
+                    <span>Cafeterías</span>
+                </a>
+
+                <a href="perfil.html" class="menu-item">
+
+                    <span class="menu-icon">👤</span>
+
+                    <span>Mi perfil</span>
+
+                </a>
+
+            </nav>
+
+            <!-- Cerrar sesión -->
+            <div class="sidebar-bottom">
+                <a href="../index.html" class="menu-item logout">
+                    <span class="menu-icon">🚪</span>
+                    <span>Cerrar sesión</span>
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- ENCABEZADO -->
+            <header class="dashboard-header">
+
+                <div class="welcome-text">
+                    <h1>¡Hola, estudiante! 👋</h1>
+                    <p>Nos alegra tenerte de vuelta. ¿Listo para disfrutar COFFI?</p>
+                </div>
+
+                <div class="header-date">
+                    <span>☕</span>
+                    <p>Tu experiencia COFFI comienza aquí</p>
+                </div>
+
+            </header>
+
+
+            <!-- SECCIÓN DE BIENVENIDA -->
+            <section class="welcome-banner">
+
+                <div class="welcome-banner-text">
+                    <h2>¡Bienvenido a COFFI!</h2>
+
+                    <p>
+                        Disfruta tus bebidas favoritas, acumula puntos
+                        y consigue increíbles recompensas.
+                    </p>
+
+                    <span class="welcome-highlight">
+                        ¡Cada compra cuenta!
+                    </span>
+                </div>
+
+                <div class="welcome-mascot">
+                    <img
+                        src="../assets/images/coffi-ilustracion.png"
+                        alt="Mascota original de COFFI">
+                </div>
+
+            </section>
+
+
+            <!-- TARJETAS DE INFORMACIÓN -->
+            <section class="stats-section">
+
+                <!-- PUNTOS ACUMULADOS -->
+                <article class="stat-card points-card">
+
+                    <div class="stat-icon bean-icon" aria-label="Grano de café">
+                        <span class="bean-art"></span>
+                    </div>
+
+                    <div class="stat-information">
+                        <p>Mis puntos</p>
+                        <h2 id="totalPoints">0</h2>
+                        <span>Puntos acumulados</span>
+                    </div>
+
+                </article>
+
+
+                <!-- RACHA ACTUAL -->
+                <article class="stat-card streak-card">
+
+
+                    <div class="stat-icon streak-icon cold" id="streakIcon">
+
+                        <span class="cup-art"></span>
+                        <span class="steam-art">
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </span>
+                        <span class="cold-art">❄</span>
+
+                    </div>
+
+                    <div class="stat-information">
+                        <p>Mi racha</p>
+                        <h2 id="currentStreak">0 días</h2>
+                        <span>¡Sigue visitando tu cafetería favorita!</span>
+                    </div>
+
+                </article>
+
+
+                <!-- COMPRAS REALIZADAS -->
+                <article class="stat-card purchases-card">
+
+                    <div class="stat-icon purchases-icon" aria-label="Taza de café y croissant">
+
+                        <span class="mini-cup">
+                            <span class="mini-coffee"></span>
+                        </span>
+
+                        <span class="croissant-art"></span>
+
+                    </div>
+
+                    <div class="stat-information">
+                        <p>Mis compras</p>
+                        <h2 id="totalPurchases">0</h2>
+                        <span>Compras registradas</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- SECCIÓN DE ACTIVIDAD -->
+            <section class="activity-section">
+
+                <div class="section-heading">
+                    <h2>Mi actividad reciente</h2>
+                    <a href="historial.html">Ver historial</a>
+                </div>
+
+                <div class="activity-empty">
+
+                    <div class="empty-icon">☕</div>
+
+                    <h3>¡Aquí aparecerán tus compras!</h3>
+
+                    <p>
+                        Cuando realices compras en las cafeterías
+                        participantes, podrás consultar aquí tu actividad.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECCIÓN DE RECOMPENSAS -->
+            <section class="rewards-section">
+
+                <div class="section-heading">
+                    <h2>Mis recompensas</h2>
+                    <a href="#">Ver todas</a>
+                </div>
+
+                <div class="rewards-empty">
+
+                    <div class="empty-icon">🎁</div>
+
+                    <h3>¡Tus próximas recompensas te esperan!</h3>
+
+                    <p>
+                        Acumula puntos con tus compras y descubre
+                        todo lo que puedes conseguir.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PIE DE PÁGINA -->
+            <footer class="dashboard-footer">
+                <p>COFFI © 2026 | Sistema de fidelización</p>
+                <p>Hecho para la comunidad del ITA ☕</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript del panel principal -->
+    <script src="../js/api.js"></script>
+    <script src="../js/sesion.js"></script>
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

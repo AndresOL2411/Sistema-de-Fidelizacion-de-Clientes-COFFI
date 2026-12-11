@@ -1,0 +1,1365 @@
+
+/* =========================================
+   COFFI - PANTALLA DE CAFETERÍAS
+   Estilos complementarios de dashboard.css
+========================================= */
+
+
+/* =========================================
+   1. BANNER DE BIENVENIDA
+========================================= */
+
+.cafeterias-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #f8eee1,
+        #ead4bc
+    );
+
+    border: 1px solid #e5d5c4;
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.cafeterias-banner-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.cafeterias-banner-label {
+    display: inline-block;
+
+    color: #795548;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 10px;
+}
+
+.cafeterias-banner h2 {
+    color: #3e2723;
+
+    font-size: 26px;
+    line-height: 1.3;
+
+    margin-bottom: 10px;
+}
+
+.cafeterias-banner p {
+    max-width: 550px;
+
+    color: #5d4037;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   2. INFORMACIÓN DE ACUMULACIÓN DE PUNTOS
+========================================= */
+
+.cafeterias-banner-points {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 8px 14px;
+    margin-top: 16px;
+
+    background-color: #fffaf4;
+
+    border: 1px solid #e5d5c4;
+    border-radius: 10px;
+
+    color: #5d4037;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cafeterias-banner-points .stat-icon {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+
+    flex-shrink: 0;
+}
+
+.cafeterias-banner-points .bean-art {
+    transform: rotate(35deg) scale(0.55);
+}
+
+
+/* =========================================
+   3. MASCOTA ORIGINAL DE COFFI
+========================================= */
+
+.cafeterias-banner-mascot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 180px;
+    height: 180px;
+
+    flex-shrink: 0;
+}
+
+.cafeterias-banner-mascot img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   4. SECCIÓN DE ESTABLECIMIENTOS
+========================================= */
+
+.cafeterias-section {
+    background-color: #ffffff;
+
+    border: 1px solid #eee6df;
+    border-radius: 16px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.cafeterias-description {
+    color: #89766d;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    margin-top: 8px;
+}
+
+.cafeterias-counter {
+    color: #795548;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin: 15px 0;
+}
+
+
+/* =========================================
+   5. FILTROS DE CAFETERÍAS Y PRODUCTOS
+========================================= */
+
+.cafeterias-filter,
+.cafeteria-menu-filter {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.cafeterias-filter label,
+.cafeteria-menu-filter label {
+    color: #5d4037;
+
+    font-size: 13px;
+}
+
+.cafeterias-filter select,
+.cafeteria-menu-filter select {
+    padding: 10px 14px;
+
+    background-color: #f8f5f0;
+    color: #4e342e;
+
+    border: 1px solid #e5d5c4;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: border-color 0.25s;
+}
+
+.cafeterias-filter select:focus,
+.cafeteria-menu-filter select:focus {
+    outline: 2px solid #a87954;
+    outline-offset: 2px;
+}
+
+.cafeteria-menu-filter {
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   6. DISTRIBUCIÓN DE LAS CAFETERÍAS
+========================================= */
+
+.cafeterias-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   7. TARJETAS DE CAFETERÍAS
+========================================= */
+
+.cafeteria-card {
+    display: flex;
+    flex-direction: column;
+
+    background-color: #ffffff;
+
+    border: 1px solid #eee6df;
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s;
+}
+
+.cafeteria-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #a87954;
+
+    box-shadow: 0 5px 15px rgba(62, 39, 35, 0.08);
+}
+
+/* Cafetería seleccionada por el estudiante */
+
+.cafeteria-card.selected {
+    border-color: #795548;
+
+    box-shadow: 0 0 0 2px rgba(121, 85, 72, 0.12);
+}
+
+
+/* =========================================
+   8. FOTOGRAFÍA DE LA CAFETERÍA
+========================================= */
+
+.cafeteria-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 155px;
+
+    background: linear-gradient(
+        135deg,
+        #f8eee1,
+        #ead4bc
+    );
+
+    overflow: hidden;
+}
+
+.cafeteria-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* Icono provisional cuando no exista fotografía */
+
+.cafeteria-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    color: #795548;
+}
+
+.cafeteria-placeholder-icon {
+    font-size: 48px;
+}
+
+.cafeteria-placeholder-text {
+    font-size: 12px;
+}
+
+
+/* =========================================
+   9. ESTADO ABIERTO O CERRADO
+========================================= */
+
+.cafeteria-status {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background-color: currentColor;
+}
+
+/* Cafetería abierta */
+
+.cafeteria-status.open {
+    background-color: #e1eddb;
+    color: #42643b;
+}
+
+/* Cafetería cerrada */
+
+.cafeteria-status.closed {
+    background-color: #f1e6df;
+    color: #795548;
+}
+
+
+/* =========================================
+   10. INFORMACIÓN DE LAS TARJETAS
+========================================= */
+
+.cafeteria-card-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 18px;
+}
+
+.cafeteria-card-content h3 {
+    color: #3e2723;
+
+    font-size: 18px;
+
+    margin-bottom: 12px;
+}
+
+.cafeteria-card-information {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 16px;
+}
+
+.cafeteria-card-row {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: #5d4037;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cafeteria-card-row > span:first-child {
+    flex-shrink: 0;
+}
+
+.cafeteria-acceptance {
+    color: #42643b;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   11. BOTÓN PARA VER CAFETERÍA
+========================================= */
+
+.cafeteria-view-button {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 11px 15px;
+    margin-top: auto;
+
+    background-color: #795548;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s,
+        transform 0.25s;
+}
+
+.cafeteria-view-button:hover {
+    background-color: #5d4037;
+
+    transform: translateY(-2px);
+}
+
+.cafeteria-view-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   12. PANEL DE INFORMACIÓN DE LA CAFETERÍA
+========================================= */
+
+.cafeteria-details-section {
+    background-color: #ffffff;
+
+    border: 1px solid #eee6df;
+    border-radius: 16px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+
+    scroll-margin-top: 20px;
+}
+
+/* Animación suave al mostrar el panel */
+
+.cafeteria-details-section:not([hidden]) {
+    animation: cafeteriaEntrance 0.3s ease-out;
+}
+
+@keyframes cafeteriaEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   13. ENCABEZADO DEL PANEL
+========================================= */
+
+.cafeteria-details-header {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+.cafeteria-details-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    background-color: #f8eee1;
+
+    border-radius: 13px;
+
+    font-size: 30px;
+
+    flex-shrink: 0;
+}
+
+.cafeteria-details-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.cafeteria-details-title h2 {
+    color: #3e2723;
+
+    font-size: 22px;
+
+    margin-bottom: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.cafeteria-details-title p {
+    color: #89766d;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Botón para cerrar la información */
+
+.cafeteria-close-details {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background-color: #f8eee1;
+    color: #795548;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 26px;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition: background-color 0.25s;
+}
+
+.cafeteria-close-details:hover {
+    background-color: #ead4bc;
+}
+
+
+/* =========================================
+   14. PESTAÑAS DE NAVEGACIÓN
+========================================= */
+
+.cafeteria-tabs {
+    display: flex;
+
+    gap: 6px;
+    padding: 5px;
+
+    background-color: #f8f5f0;
+
+    border: 1px solid #eee6df;
+    border-radius: 12px;
+
+    margin-bottom: 22px;
+}
+
+.cafeteria-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+
+    gap: 8px;
+    padding: 10px;
+
+    background-color: transparent;
+    color: #795548;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s,
+        color 0.25s;
+}
+
+.cafeteria-tab:hover {
+    background-color: #eee6df;
+}
+
+/* Pestaña seleccionada */
+
+.cafeteria-tab.active {
+    background-color: #795548;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   15. ENCABEZADO DE CADA PESTAÑA
+========================================= */
+
+.cafeteria-panel-heading {
+    margin-bottom: 18px;
+}
+
+.cafeteria-panel-heading h3 {
+    color: #4e342e;
+
+    font-size: 18px;
+
+    margin-bottom: 7px;
+}
+
+.cafeteria-panel-heading p {
+    color: #89766d;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   16. LISTA DE PRODUCTOS
+========================================= */
+
+.cafeteria-menu-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.cafeteria-product-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding: 14px;
+
+    background-color: #f8f5f0;
+
+    border: 1px solid #eee6df;
+    border-radius: 12px;
+
+    transition: border-color 0.25s;
+}
+
+.cafeteria-product-item:hover {
+    border-color: #a87954;
+}
+
+.cafeteria-product-information {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    min-width: 0;
+}
+
+.cafeteria-product-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    background-color: #f1e8dc;
+
+    border-radius: 10px;
+
+    font-size: 27px;
+
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.cafeteria-product-icon img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.cafeteria-product-text {
+    min-width: 0;
+}
+
+.cafeteria-product-text h4 {
+    color: #3e2723;
+
+    font-size: 15px;
+
+    margin-bottom: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.cafeteria-product-text p {
+    color: #89766d;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   17. PRECIOS Y PUNTOS DE LOS PRODUCTOS
+========================================= */
+
+.cafeteria-product-price {
+    text-align: right;
+
+    flex-shrink: 0;
+}
+
+.cafeteria-product-price strong {
+    display: block;
+
+    color: #795548;
+
+    font-size: 17px;
+
+    margin-bottom: 5px;
+}
+
+.cafeteria-product-points {
+    display: block;
+
+    color: #42643b;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   18. RECOMPENSAS DE LA CAFETERÍA
+========================================= */
+
+.cafeteria-rewards-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.cafeteria-reward-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+    padding: 14px;
+
+    background-color: #f8f5f0;
+
+    border: 1px solid #eee6df;
+    border-radius: 12px;
+}
+
+.cafeteria-reward-information {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    min-width: 0;
+}
+
+.cafeteria-reward-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    background-color: #f1e8dc;
+
+    border-radius: 10px;
+
+    font-size: 27px;
+
+    flex-shrink: 0;
+}
+
+.cafeteria-reward-text h4 {
+    color: #3e2723;
+
+    font-size: 15px;
+
+    margin-bottom: 5px;
+}
+
+.cafeteria-reward-text p {
+    color: #89766d;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* Costo de la recompensa */
+
+.cafeteria-reward-cost {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #795548;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+.cafeteria-reward-cost .stat-icon {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+}
+
+.cafeteria-reward-cost .bean-art {
+    transform: rotate(35deg) scale(0.55);
+}
+
+
+/* =========================================
+   19. ACCESO A MIS RECOMPENSAS
+========================================= */
+
+.cafeteria-rewards-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 12px 16px;
+    margin-top: 18px;
+
+    background-color: #795548;
+    color: #ffffff;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+    text-align: center;
+
+    transition: background-color 0.25s;
+}
+
+.cafeteria-rewards-link:hover {
+    background-color: #5d4037;
+}
+
+
+/* =========================================
+   20. INFORMACIÓN GENERAL
+========================================= */
+
+.cafeteria-information-list {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.cafeteria-information-item {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 16px;
+
+    background-color: #f8f5f0;
+
+    border: 1px solid #eee6df;
+    border-radius: 12px;
+}
+
+.cafeteria-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    background-color: #f1e8dc;
+    color: #795548;
+
+    border-radius: 10px;
+
+    font-size: 23px;
+
+    flex-shrink: 0;
+}
+
+.cafeteria-information-item > div:last-child {
+    min-width: 0;
+}
+
+.cafeteria-information-item h4 {
+    color: #4e342e;
+
+    font-size: 14px;
+
+    margin-bottom: 5px;
+}
+
+.cafeteria-information-item p {
+    color: #5d4037;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   21. MENSAJES SIN RESULTADOS
+========================================= */
+
+.cafeterias-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 30px 15px;
+
+    background-color: #f8f5f0;
+
+    border: 1px dashed #e5d5c4;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.cafeterias-empty .empty-icon {
+    font-size: 35px;
+}
+
+.cafeterias-empty h3 {
+    color: #4e342e;
+
+    font-size: 16px;
+}
+
+.cafeterias-empty p {
+    color: #89766d;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   22. AVISO DE DEMOSTRACIÓN
+========================================= */
+
+.cafeterias-demo-notice {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 15px 18px;
+    margin-bottom: 25px;
+
+    background-color: #f8eee1;
+
+    border: 1px solid #e5d5c4;
+    border-radius: 12px;
+}
+
+.cafeterias-demo-notice > span {
+    font-size: 20px;
+
+    flex-shrink: 0;
+}
+
+.cafeterias-demo-notice p {
+    color: #5d4037;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   23. VISIBILIDAD Y ACCESIBILIDAD
+========================================= */
+
+/* Ocultar elementos controlados por JavaScript */
+
+.cafeterias-page [hidden] {
+    display: none !important;
+}
+
+/* Indicador para navegación mediante teclado */
+
+.cafeterias-page button:focus-visible,
+.cafeterias-page a:focus-visible {
+    outline: 3px solid #a87954;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   24. ADAPTACIÓN A TABLETAS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .cafeterias-banner {
+        padding: 22px;
+    }
+
+    .cafeterias-banner h2 {
+        font-size: 23px;
+    }
+
+    .cafeterias-banner-mascot {
+        width: 145px;
+        height: 145px;
+    }
+
+    .cafeterias-grid {
+        gap: 15px;
+    }
+
+    .cafeteria-image {
+        height: 140px;
+    }
+
+    .cafeteria-card-content {
+        padding: 15px;
+    }
+
+    .cafeteria-information-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   25. ADAPTACIÓN A CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    /* Banner compacto */
+
+    .cafeterias-banner {
+        gap: 12px;
+
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .cafeterias-banner h2 {
+        font-size: 21px;
+    }
+
+    .cafeterias-banner p {
+        font-size: 13px;
+    }
+
+    .cafeterias-banner-label {
+        font-size: 10px;
+    }
+
+    .cafeterias-banner-mascot {
+        width: 105px;
+        height: 105px;
+    }
+
+    .cafeterias-banner-points {
+        padding: 7px 9px;
+
+        font-size: 12px;
+    }
+
+
+    /* Contenedores principales */
+
+    .cafeterias-section,
+    .cafeteria-details-section {
+        padding: 16px;
+        margin-bottom: 20px;
+    }
+
+    .cafeterias-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    /* Filtros */
+
+    .cafeterias-filter,
+    .cafeteria-menu-filter {
+        width: 100%;
+    }
+
+    .cafeterias-filter select,
+    .cafeteria-menu-filter select {
+        flex: 1;
+        min-width: 0;
+
+        font-size: 14px;
+    }
+
+
+    /* Tarjetas */
+
+    .cafeterias-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+    .cafeteria-image {
+        height: 145px;
+    }
+
+    .cafeteria-card-content {
+        padding: 16px;
+    }
+
+
+    /* Encabezado de información */
+
+    .cafeteria-details-header {
+        gap: 10px;
+    }
+
+    .cafeteria-details-icon {
+        width: 45px;
+        height: 45px;
+
+        font-size: 25px;
+    }
+
+    .cafeteria-details-title h2 {
+        font-size: 19px;
+    }
+
+    .cafeteria-details-title p {
+        font-size: 12px;
+    }
+
+
+    /* Pestañas */
+
+    .cafeteria-tabs {
+        gap: 3px;
+        padding: 4px;
+    }
+
+    .cafeteria-tab {
+        flex-direction: column;
+
+        gap: 5px;
+        padding: 9px 4px;
+
+        font-size: 12px;
+    }
+
+    .cafeteria-tab span {
+        font-size: 18px;
+    }
+
+
+    /* Productos y recompensas */
+
+    .cafeteria-product-item,
+    .cafeteria-reward-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .cafeteria-product-information,
+    .cafeteria-reward-information {
+        gap: 9px;
+    }
+
+    .cafeteria-product-icon,
+    .cafeteria-reward-icon {
+        width: 43px;
+        height: 43px;
+
+        font-size: 24px;
+    }
+
+    .cafeteria-product-text h4,
+    .cafeteria-reward-text h4 {
+        font-size: 14px;
+    }
+
+    .cafeteria-product-price strong {
+        font-size: 16px;
+    }
+
+    .cafeteria-product-points {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   26. CELULARES DE PANTALLA PEQUEÑA
+========================================= */
+
+@media (max-width: 480px) {
+
+    .cafeterias-banner {
+        position: relative;
+
+        display: block;
+
+        padding: 16px;
+    }
+
+    /* Reservar espacio para la mascota */
+
+    .cafeterias-banner-label {
+        max-width: calc(100% - 65px);
+    }
+
+    .cafeterias-banner h2 {
+        padding-right: 65px;
+
+        font-size: 20px;
+    }
+
+    .cafeterias-banner-mascot {
+        position: absolute;
+
+        top: 12px;
+        right: 10px;
+
+        width: 65px;
+        height: 65px;
+    }
+
+    .cafeterias-banner-points {
+        display: flex;
+
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .cafeteria-details-title h2 {
+        font-size: 18px;
+    }
+
+    .cafeteria-information-item {
+        padding: 12px;
+    }
+
+    .cafeteria-reward-cost {
+        flex-direction: column;
+
+        gap: 4px;
+
+        font-size: 12px;
+    }
+
+    .cafeteria-demo-notice p,
+    .cafeterias-demo-notice p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   27. PANTALLAS MUY ESTRECHAS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .cafeteria-tab {
+        font-size: 11px;
+    }
+
+    .cafeteria-product-item {
+        flex-wrap: wrap;
+    }
+
+    .cafeteria-product-information {
+        flex: 1 1 100%;
+    }
+
+    .cafeteria-product-price {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   28. ACCESIBILIDAD DE LAS ANIMACIONES
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cafeterias-page *,
+    .cafeterias-page *::before,
+    .cafeterias-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .cafeteria-card:hover,
+    .cafeteria-view-button:hover {
+        transform: none;
+    }
+
+}

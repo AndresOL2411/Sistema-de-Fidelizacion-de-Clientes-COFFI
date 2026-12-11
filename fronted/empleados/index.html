@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Adaptación a computadoras, tabletas y celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COFFI | Acceso de empleados</title>
+
+    <!-- Estilos de la aplicación de empleados -->
+    <link rel="stylesheet" href="../css/empleados.css">
+</head>
+
+<body class="employee-login-body">
+
+    <main class="employee-login-container">
+
+        <!-- SECCIÓN IZQUIERDA: IDENTIDAD DE COFFI -->
+        <section class="employee-brand">
+
+            <img
+                src="../assets/images/logo-coffi.png"
+                alt="Logo original de COFFI"
+                class="employee-logo"
+            >
+
+            <span class="employee-badge">
+                PORTAL DE CAFETERÍAS
+            </span>
+
+            <h1>Bienvenido a COFFI</h1>
+
+            <p>
+                Cada compra cuenta.
+                Cada cliente importa.
+            </p>
+
+            <img
+                src="../assets/images/coffi-ilustracion.png"
+                alt="Mascota de COFFI"
+                class="employee-mascot"
+            >
+
+            <span class="employee-brand-footer">
+                Instituto Tecnológico de Aguascalientes
+            </span>
+
+        </section>
+
+        <!-- SECCIÓN DERECHA: INICIO DE SESIÓN -->
+        <section class="employee-login-section">
+
+            <div class="employee-login-card">
+
+                <span class="employee-label">
+                    ACCESO PARA PERSONAL
+                </span>
+
+                <h2>Iniciar sesión</h2>
+
+                <p class="employee-description">
+                    Ingresa tus credenciales para acceder
+                    al panel de tu cafetería.
+                </p>
+
+                <form id="employeeLoginForm">
+
+                    <!-- Correo del empleado -->
+                    <div class="employee-form-group">
+
+                        <label for="employeeEmail">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="employeeEmail"
+                            placeholder="correo@ejemplo.com"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Contraseña del empleado -->
+                    <div class="employee-form-group">
+
+                        <label for="employeePassword">
+                            Contraseña
+                        </label>
+
+                        <div class="employee-password-container">
+
+                            <input
+                                type="password"
+                                id="employeePassword"
+                                placeholder="Ingresa tu contraseña"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="toggleEmployeePassword"
+                                class="employee-password-toggle"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false"
+                            >
+                                Mostrar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Mensajes de error o confirmación -->
+                    <p
+                        id="employeeLoginMessage"
+                        class="employee-message"
+                        role="status"
+                        hidden
+                    ></p>
+
+                    <!-- Botón de acceso -->
+                    <button
+                        type="submit"
+                        id="employeeLoginButton"
+                        class="employee-primary-button"
+                    >
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <!-- Aviso de acceso restringido -->
+                <div class="employee-security-notice">
+                    Acceso exclusivo para personal autorizado
+                    de las cafeterías COFFI.
+                </div>
+
+                <!-- Regresar al portal estudiantil -->
+                <a
+                    href="../index.html"
+                    class="employee-student-link"
+                >
+                    Volver al portal de estudiantes
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Comunicación con el backend -->
+    <script src="../js/api.js"></script>
+
+    <!-- Funcionamiento del inicio de sesión -->
+     <script src="../js/sesion-empleados.js"></script>
+
+</body>
+</html>

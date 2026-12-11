@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <!-- Adaptación a dispositivos móviles -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>COFFI | Cafeterías</title>
+
+    <!-- Estilos generales del dashboard -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- Estilos específicos de cafeterías -->
+    <link rel="stylesheet" href="../css/cafeterias.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =====================================
+             1. MENÚ LATERAL
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <!-- Logo original de COFFI -->
+
+            <div class="sidebar-logo">
+
+                <img src="../assets/images/logo-coffi.png"
+                     alt="Logo COFFI">
+
+                <h2>COFFI</h2>
+
+            </div>
+
+
+            <!-- Información del estudiante -->
+
+            <div class="student-sidebar">
+
+                <div class="student-avatar">
+
+                    <span>👤</span>
+
+                </div>
+
+                <div class="student-info">
+
+                    <h3>Estudiante</h3>
+
+                    <p>
+                        Instituto Tecnológico de Aguascalientes
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Navegación principal -->
+
+            <nav class="sidebar-navigation">
+
+                <p class="menu-title">MENÚ PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-item">
+
+                    <span class="menu-icon">🏠</span>
+                    <span>Inicio</span>
+
+                </a>
+
+                <a href="historial.html" class="menu-item">
+
+                    <span class="menu-icon">🧾</span>
+                    <span>Historial</span>
+
+                </a>
+
+                <a href="recompensas.html" class="menu-item">
+
+                    <span class="menu-icon">🎁</span>
+                    <span>Recompensas</span>
+
+                </a>
+
+                <a href="cafeterias.html"
+                   class="menu-item active"
+                   aria-current="page">
+
+                    <span class="menu-icon">☕</span>
+                    <span>Cafeterías</span>
+
+                </a>
+
+                <a href="perfil.html" class="menu-item">
+
+                    <span class="menu-icon">👤</span>
+
+                    <span>Mi perfil</span>
+
+                </a>
+
+
+            <!-- Cerrar sesión -->
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="menu-item">
+
+                    <span class="menu-icon">🚪</span>
+                    <span>Cerrar sesión</span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             2. CONTENIDO PRINCIPAL
+        ====================================== -->
+
+        <main class="main-content cafeterias-page">
+
+            <!-- Encabezado de la pantalla -->
+
+            <header class="dashboard-header">
+
+                <div class="welcome-text">
+
+                    <h1>Cafeterías</h1>
+
+                    <p>
+                        Descubre dónde disfrutar y acumular
+                        tus puntos COFFI.
+                    </p>
+
+                </div>
+
+                <div class="header-date">
+
+                    <span>☕</span>
+
+                    <p>¡Disfruta cada granito!</p>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 3. BANNER DE BIENVENIDA
+            ====================================== -->
+
+            <section class="cafeterias-banner">
+
+                <div class="cafeterias-banner-content">
+
+                    <span class="cafeterias-banner-label">
+
+                        COMUNIDAD COFFI
+
+                    </span>
+
+                    <h2>¡Tu próxima taza te espera!</h2>
+
+                    <p>
+                        Visita nuestras cafeterías participantes,
+                        disfruta tus productos favoritos y convierte
+                        cada compra en nuevas recompensas.
+                    </p>
+
+                    <div class="cafeterias-banner-points">
+
+                        <div class="stat-icon bean-icon"
+                             aria-hidden="true">
+
+                            <span class="bean-art"></span>
+
+                        </div>
+
+                        <span>
+                            $10 MXN de compra = 1 punto COFFI
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Mascota original de COFFI -->
+
+                <div class="cafeterias-banner-mascot">
+
+                    <img src="../assets/images/coffi-ilustracion.png"
+                         alt="Mascota original de COFFI">
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 4. ESTABLECIMIENTOS PARTICIPANTES
+            ====================================== -->
+
+            <section class="cafeterias-section">
+
+                <div class="section-heading cafeterias-heading">
+
+                    <div>
+
+                        <h2>Establecimientos participantes</h2>
+
+                        <p class="cafeterias-description">
+
+                            Encuentra las cafeterías que forman
+                            parte de nuestra comunidad.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- Filtro por estado de la cafetería -->
+
+                    <div class="cafeterias-filter">
+
+                        <label for="cafeteriaStatusFilter">
+
+                            Mostrar:
+
+                        </label>
+
+                        <select id="cafeteriaStatusFilter">
+
+                            <option value="all">
+
+                                Todas
+
+                            </option>
+
+                            <option value="open">
+
+                                Abiertas
+
+                            </option>
+
+                            <option value="closed">
+
+                                Cerradas
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Número de cafeterías encontradas -->
+
+                <p class="cafeterias-counter"
+                   id="cafeteriasCounter"
+                   aria-live="polite">
+
+                    0 cafeterías participantes
+
+                </p>
+
+
+                <!--
+                    JavaScript generará automáticamente
+                    las tarjetas de cada cafetería.
+
+                    Esto permitirá agregar más establecimientos
+                    sin modificar la estructura del HTML.
+                -->
+
+                <div class="cafeterias-grid"
+                     id="cafeteriasList">
+
+                </div>
+
+
+                <!-- Mensaje cuando no existan resultados -->
+
+                <div class="cafeterias-empty"
+                     id="emptyCafeterias"
+                     hidden>
+
+                    <div class="empty-icon">☕</div>
+
+                    <h3>No encontramos cafeterías</h3>
+
+                    <p>
+                        Intenta seleccionar otro filtro.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 5. INFORMACIÓN DE LA CAFETERÍA
+            ====================================== -->
+
+            <section class="cafeteria-details-section"
+                     id="cafeteriaDetails"
+                     hidden>
+
+
+                <!-- Encabezado del establecimiento -->
+
+                <div class="cafeteria-details-header">
+
+                    <div class="cafeteria-details-icon">
+
+                        ☕
+
+                    </div>
+
+                    <div class="cafeteria-details-title">
+
+                        <h2 id="selectedCafeteriaName">
+
+                            Cafetería ITA
+
+                        </h2>
+
+                        <p id="selectedCafeteriaLocation">
+
+                            Instituto Tecnológico de Aguascalientes
+
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="cafeteria-close-details"
+                            id="closeCafeteriaDetails"
+                            aria-label="Cerrar información de cafetería">
+
+                        &times;
+
+                    </button>
+
+                </div>
+
+
+                <!-- =====================================
+                     6. PESTAÑAS DE NAVEGACIÓN
+                ====================================== -->
+
+                <div class="cafeteria-tabs"
+                     role="tablist"
+                     aria-label="Información de la cafetería">
+
+
+                    <!-- Pestaña de menú -->
+
+                    <button type="button"
+                            class="cafeteria-tab active"
+                            id="menuTab"
+                            data-tab="menu"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="cafeteriaMenuPanel">
+
+                        <span aria-hidden="true">☕</span>
+
+                        Menú
+
+                    </button>
+
+
+                    <!-- Pestaña de recompensas -->
+
+                    <button type="button"
+                            class="cafeteria-tab"
+                            id="rewardsTab"
+                            data-tab="rewards"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="cafeteriaRewardsPanel"
+                            tabindex="-1">
+
+                        <span aria-hidden="true">🎁</span>
+
+                        Recompensas
+
+                    </button>
+
+
+                    <!-- Pestaña de información -->
+
+                    <button type="button"
+                            class="cafeteria-tab"
+                            id="informationTab"
+                            data-tab="information"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="cafeteriaInformationPanel"
+                            tabindex="-1">
+
+                        <span aria-hidden="true">ℹ️</span>
+
+                        Información
+
+                    </button>
+
+                </div>
+
+
+                <!-- =====================================
+                     7. PANEL DEL MENÚ DE PRODUCTOS
+                ====================================== -->
+
+                <div class="cafeteria-tab-panel"
+                     id="cafeteriaMenuPanel"
+                     role="tabpanel"
+                     aria-labelledby="menuTab">
+
+                    <div class="cafeteria-panel-heading">
+
+                        <h3>Menú de productos</h3>
+
+                        <p>
+                            Consulta los productos disponibles,
+                            sus precios y los puntos que puedes
+                            acumular con cada compra.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Filtro por categoría de producto -->
+
+                    <div class="cafeteria-menu-filter">
+
+                        <label for="productCategoryFilter">
+
+                            Categoría:
+
+                        </label>
+
+                        <select id="productCategoryFilter">
+
+                            <option value="all">
+
+                                Todos los productos
+
+                            </option>
+
+                            <option value="bebidas">
+
+                                Bebidas
+
+                            </option>
+
+                            <option value="alimentos">
+
+                                Alimentos
+
+                            </option>
+
+                            <option value="postres">
+
+                                Postres
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Lista dinámica de productos -->
+
+                    <div class="cafeteria-menu-list"
+                         id="cafeteriaMenuList">
+
+                    </div>
+
+
+                    <!-- Mensaje sin productos -->
+
+                    <div class="cafeterias-empty"
+                         id="emptyCafeteriaMenu"
+                         hidden>
+
+                        <div class="empty-icon">☕</div>
+
+                        <h3>No hay productos disponibles</h3>
+
+                        <p>
+                            Prueba seleccionando otra categoría.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     8. PANEL DE RECOMPENSAS
+                ====================================== -->
+
+                <div class="cafeteria-tab-panel"
+                     id="cafeteriaRewardsPanel"
+                     role="tabpanel"
+                     aria-labelledby="rewardsTab"
+                     hidden>
+
+                    <div class="cafeteria-panel-heading">
+
+                        <h3>Recompensas de esta cafetería</h3>
+
+                        <p>
+                            Descubre los productos que puedes
+                            obtener utilizando tus puntos COFFI.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Recompensas generadas por JavaScript -->
+
+                    <div class="cafeteria-rewards-list"
+                         id="cafeteriaRewardsList">
+
+                    </div>
+
+
+                    <!-- Mensaje sin recompensas -->
+
+                    <div class="cafeterias-empty"
+                         id="emptyCafeteriaRewards"
+                         hidden>
+
+                        <div class="empty-icon">🎁</div>
+
+                        <h3>Aún no hay recompensas</h3>
+
+                        <p>
+                            Pronto podrás disfrutar nuevos premios.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Acceso a la pantalla de recompensas -->
+
+                    <a href="recompensas.html"
+                       class="cafeteria-rewards-link"
+                       id="cafeteriaRewardsLink">
+
+                        Ir a mis recompensas →
+
+                    </a>
+
+                </div>
+
+
+                <!-- =====================================
+                     9. PANEL DE INFORMACIÓN GENERAL
+                ====================================== -->
+
+                <div class="cafeteria-tab-panel"
+                     id="cafeteriaInformationPanel"
+                     role="tabpanel"
+                     aria-labelledby="informationTab"
+                     hidden>
+
+                    <div class="cafeteria-panel-heading">
+
+                        <h3>Información del establecimiento</h3>
+
+                        <p>
+                            Conoce los detalles de esta cafetería.
+                        </p>
+
+                    </div>
+
+
+                    <div class="cafeteria-information-list">
+
+
+                        <!-- Ubicación -->
+
+                        <article class="cafeteria-information-item">
+
+                            <div class="cafeteria-information-icon">
+
+                                📍
+
+                            </div>
+
+                            <div>
+
+                                <h4>Ubicación</h4>
+
+                                <p id="cafeteriaAddress">
+
+                                    Ubicación por confirmar.
+
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- Horarios -->
+
+                        <article class="cafeteria-information-item">
+
+                            <div class="cafeteria-information-icon">
+
+                                🕒
+
+                            </div>
+
+                            <div>
+
+                                <h4>Horario de atención</h4>
+
+                                <p id="cafeteriaSchedule">
+
+                                    Horario por confirmar.
+
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- Días de servicio -->
+
+                        <article class="cafeteria-information-item">
+
+                            <div class="cafeteria-information-icon">
+
+                                📅
+
+                            </div>
+
+                            <div>
+
+                                <h4>Días de servicio</h4>
+
+                                <p id="cafeteriaServiceDays">
+
+                                    Días por confirmar.
+
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- Compatibilidad con RFID -->
+
+                        <article class="cafeteria-information-item">
+
+                            <div class="cafeteria-information-icon">
+
+                                💳
+
+                            </div>
+
+                            <div>
+
+                                <h4>Tarjeta COFFI</h4>
+
+                                <p id="cafeteriaRFIDStatus">
+
+                                    Información por confirmar.
+
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- Compatibilidad con QR -->
+
+                        <article class="cafeteria-information-item">
+
+                            <div class="cafeteria-information-icon">
+
+                                <svg width="26"
+                                     height="26"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     aria-hidden="true">
+
+                                    <rect x="3" y="3"
+                                          width="6" height="6"
+                                          rx="1"/>
+
+                                    <rect x="15" y="3"
+                                          width="6" height="6"
+                                          rx="1"/>
+
+                                    <rect x="3" y="15"
+                                          width="6" height="6"
+                                          rx="1"/>
+
+                                    <path d="M15 15h3v3h3v3h-6z"/>
+
+                                    <path d="M12 3v6M3 12h6
+                                             M12 12h3M21 12v3
+                                             M12 18v3"/>
+
+                                </svg>
+
+                            </div>
+
+                            <div>
+
+                                <h4>Código QR COFFI</h4>
+
+                                <p id="cafeteriaQRStatus">
+
+                                    Información por confirmar.
+
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 10. AVISO DE DEMOSTRACIÓN
+            ====================================== -->
+
+            <section class="cafeterias-demo-notice">
+
+                <span aria-hidden="true">ℹ️</span>
+
+                <p>
+                    Los establecimientos, horarios, productos,
+                    precios y estados mostrados corresponden
+                    a una simulación del sistema COFFI.
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 11. PIE DE PÁGINA
+            ====================================== -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+
+                    COFFI © 2026 | Sistema de fidelización
+
+                </p>
+
+                <p>
+
+                    Hecho para la comunidad del ITA ☕
+
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================
+         12. ARCHIVO JAVASCRIPT
+    ====================================== -->
+    <script src="../js/api.js"></script>
+    <script src="../js/sesion.js"></script>
+    <script src="../js/cafeterias.js"></script>
+
+</body>
+</html>

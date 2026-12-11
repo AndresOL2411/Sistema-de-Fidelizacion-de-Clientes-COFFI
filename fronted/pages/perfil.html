@@ -1,0 +1,2012 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!-- Configuración general de la página -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>COFFI | Mi perfil</title>
+
+
+    <!-- Estilos generales del dashboard -->
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+
+    <!-- Estilos específicos de Mi perfil -->
+
+    <link rel="stylesheet" href="../css/perfil.css">
+
+</head>
+
+
+<body>
+
+    <div class="dashboard-container">
+
+
+        <!-- =====================================
+             1. MENÚ LATERAL
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+
+                <img src="../assets/images/logo-coffi.png"
+                     alt="Logo COFFI">
+
+                <h2>COFFI</h2>
+
+            </div>
+
+
+            <!-- Información del estudiante -->
+
+            <div class="student-sidebar">
+
+                <div class="student-avatar">
+
+                    <span>👤</span>
+
+                </div>
+
+                <div class="student-info">
+
+                    <h3 id="sidebarStudentName">
+                        Estudiante
+                    </h3>
+
+                    <p>
+                        Instituto Tecnológico de Aguascalientes
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Navegación principal -->
+
+            <nav class="sidebar-navigation">
+
+                <p class="menu-title">
+
+                    MENÚ PRINCIPAL
+
+                </p>
+
+
+                <a href="dashboard.html" class="menu-item">
+
+                    <span class="menu-icon">🏠</span>
+
+                    <span>Inicio</span>
+
+                </a>
+
+
+                <a href="historial.html" class="menu-item">
+
+                    <span class="menu-icon">🧾</span>
+
+                    <span>Historial</span>
+
+                </a>
+
+
+                <a href="recompensas.html" class="menu-item">
+
+                    <span class="menu-icon">🎁</span>
+
+                    <span>Recompensas</span>
+
+                </a>
+
+
+                <a href="cafeterias.html" class="menu-item">
+
+                    <span class="menu-icon">☕</span>
+
+                    <span>Cafeterías</span>
+
+                </a>
+
+
+                <a href="perfil.html"
+                   class="menu-item active"
+                   aria-current="page">
+
+                    <span class="menu-icon">👤</span>
+
+                    <span>Mi perfil</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- Cerrar sesión -->
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="menu-item">
+
+                    <span class="menu-icon">🚪</span>
+
+                    <span>Cerrar sesión</span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             2. CONTENIDO PRINCIPAL
+        ====================================== -->
+
+        <main class="main-content profile-page">
+
+
+            <!-- Encabezado -->
+
+            <header class="dashboard-header">
+
+                <div class="welcome-text">
+
+                    <h1>Mi mundo COFFI</h1>
+
+                    <p>
+                        Cada granito cuenta una historia.
+                    </p>
+
+                </div>
+
+
+                <div class="header-date">
+
+                    <span>☕</span>
+
+                    <p>¡Esta es tu comunidad!</p>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================
+                 3. BANNER DEL PERFIL
+            ================================== -->
+
+            <section class="profile-hero">
+
+
+                <!-- Decoraciones del banner -->
+
+                <div class="profile-decoration"
+                     aria-hidden="true">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+
+                <!-- Fotografía del estudiante -->
+
+                <div class="profile-avatar-container">
+
+                    <div class="profile-avatar">
+
+                        <span id="profileAvatarPlaceholder"
+                              aria-hidden="true">
+
+                            👤
+
+                        </span>
+
+                        <img id="profileAvatarImage"
+                             alt="Fotografía del estudiante"
+                             hidden>
+
+                    </div>
+
+
+                    <!-- Cambiar fotografía -->
+
+                    <button type="button"
+                            class="profile-avatar-edit"
+                            id="changeAvatarButton"
+                            aria-label="Cambiar fotografía de perfil">
+
+                        <svg width="20"
+                             height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             aria-hidden="true">
+
+                            <path d="M14 4h-4L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4z"/>
+
+                            <circle cx="12"
+                                    cy="13"
+                                    r="3"/>
+
+                        </svg>
+
+                    </button>
+
+
+                    <!-- Selector de fotografía -->
+
+                    <input type="file"
+                           id="profileAvatarInput"
+                           accept="image/png,image/jpeg,image/webp"
+                           hidden>
+
+                </div>
+
+
+                <!-- Identidad del estudiante -->
+
+                <div class="profile-identity">
+
+                    <h2 id="profileStudentName">
+
+                        Estudiante COFFI
+
+                    </h2>
+
+                    <p id="profileInstitution">
+
+                        Instituto Tecnológico de Aguascalientes
+
+                    </p>
+
+
+                    <!-- Distintivo del estudiante -->
+
+                    <div class="profile-member-badge">
+
+                        <span>☕</span>
+
+                        <span id="profileMemberTitle">
+
+                            Miembro de COFFI
+
+                        </span>
+
+                    </div>
+
+                    <p class="profile-member-since"
+                       id="profileMemberSince">
+
+                        Miembro desde 2026
+
+                    </p>
+
+                </div>
+
+
+                <!-- Mascota original -->
+
+                <div class="profile-hero-mascot">
+
+                    <img src="../assets/images/coffi-ilustracion.png"
+                         alt="Mascota original de COFFI">
+
+                </div>
+
+
+                <!-- Estadísticas personales -->
+
+                <div class="profile-stats">
+
+
+                    <!-- Puntos disponibles -->
+
+                    <article class="profile-stat">
+
+                        <div class="stat-icon bean-icon"
+                             aria-hidden="true">
+
+                            <span class="bean-art"></span>
+
+                        </div>
+
+                        <strong id="profileTotalPoints">
+
+                            0
+
+                        </strong>
+
+                        <p>Puntos disponibles</p>
+
+                    </article>
+
+
+                    <!-- Racha actual -->
+
+                    <article class="profile-stat">
+
+                        <div class="stat-icon streak-icon cold"
+                             id="profileStreakIcon"
+                             aria-hidden="true">
+
+                            <span class="cup-art"></span>
+
+                            <span class="steam-art">
+
+                                <i></i>
+                                <i></i>
+                                <i></i>
+
+                            </span>
+
+                            <span class="cold-art">❄</span>
+
+                        </div>
+
+                        <strong id="profileCurrentStreak">
+
+                            0
+
+                        </strong>
+
+                        <p>Días de racha</p>
+
+                    </article>
+
+
+                    <!-- Compras realizadas -->
+
+                    <article class="profile-stat">
+
+                        <div class="stat-icon purchases-icon"
+                             aria-hidden="true">
+
+                            <span class="mini-cup">
+
+                                <span class="mini-coffee"></span>
+
+                            </span>
+
+                            <span class="croissant-art"></span>
+
+                        </div>
+
+                        <strong id="profileTotalPurchases">
+
+                            0
+
+                        </strong>
+
+                        <p>Compras realizadas</p>
+
+                    </article>
+
+
+                    <!-- Recompensas canjeadas -->
+
+                    <article class="profile-stat">
+
+                        <div class="profile-reward-stat-icon"
+                             aria-hidden="true">
+
+                            🎁
+
+                        </div>
+
+                        <strong id="profileTotalRedemptions">
+
+                            0
+
+                        </strong>
+
+                        <p>Recompensas canjeadas</p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 4. IDENTIDAD DIGITAL COFFI
+            ================================== -->
+
+            <section class="profile-digital-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Mi identidad digital</h2>
+
+                        <p class="profile-section-description">
+
+                            Lleva contigo tu experiencia COFFI.
+
+                        </p>
+
+                    </div>
+
+                    <div class="profile-account-status">
+
+                        <span class="profile-status-dot"></span>
+
+                        Cuenta de demostración
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-digital-grid">
+
+
+
+                    <!-- TARJETA DIGITAL -->
+
+                    <article class="profile-card-container">
+
+                        <div class="coffi-digital-card"
+                            id="coffiDigitalCard">
+
+
+                            <!-- Lluvia de granos de café -->
+
+                            <div class="digital-card-beans"
+                                aria-hidden="true">
+
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+
+                            </div>
+
+
+                            <!-- Decoraciones de la tarjeta -->
+
+                            <div class="digital-card-decoration"
+                                aria-hidden="true">
+
+                                <span></span>
+                                <span></span>
+                                <span></span>
+
+                            </div>
+
+
+
+                            <!-- Encabezado de la tarjeta -->
+
+                            <div class="digital-card-header">
+
+                                <div class="digital-card-brand">
+
+                                    <img src="../assets/images/logo-coffi.png"
+                                         alt="Logo COFFI">
+
+                                    <div>
+
+                                        <h3>COFFI</h3>
+
+                                        <p>MIEMBRO ITA</p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Símbolo de tecnología RFID -->
+
+                                <div class="digital-card-contactless"
+                                     aria-hidden="true">
+
+                                    <svg width="30"
+                                         height="30"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round">
+
+                                        <path d="M4 9a5 5 0 0 1 0 6"/>
+
+                                        <path d="M8 6a10 10 0 0 1 0 12"/>
+
+                                        <path d="M12 3a15 15 0 0 1 0 18"/>
+
+                                    </svg>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Mascota de la tarjeta -->
+
+                            <div class="digital-card-mascot">
+
+                                <img src="../assets/images/coffi-ilustracion.png"
+                                     alt="Mascota COFFI">
+
+                            </div>
+
+
+                            <!-- Identificador de tarjeta -->
+
+                            <div class="digital-card-number">
+
+                                <p>IDENTIFICADOR COFFI</p>
+
+                                <strong id="digitalCardNumber">
+
+                                    SIN VINCULAR
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Titular de la tarjeta -->
+
+                            <div class="digital-card-footer">
+
+                                <div class="digital-card-holder">
+
+                                    <p>TITULAR</p>
+
+                                    <h4 id="digitalCardHolder">
+
+                                        ESTUDIANTE COFFI
+
+                                    </h4>
+
+                                </div>
+
+                                <span class="digital-card-edition">
+
+                                    ITA
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Estado de vinculación -->
+
+                        <div class="profile-card-status unlinked"
+                             id="profileCardStatus">
+
+                            <span class="profile-status-dot"></span>
+
+                            <span id="profileCardStatusText">
+
+                                Tarjeta sin vincular
+
+                            </span>
+
+                        </div>
+
+                        <p class="digital-card-caption">
+
+                            Representación digital de tu tarjeta COFFI.
+
+                        </p>
+
+                    </article>
+
+
+                    <!-- ACCIONES DE IDENTIDAD DIGITAL -->
+
+                    <div class="profile-digital-actions">
+
+
+                        <!-- Mostrar código QR -->
+
+                        <button type="button"
+                                class="profile-action-card primary"
+                                id="showQRButton">
+
+                            <span class="profile-action-icon">
+
+                                <svg width="32"
+                                     height="32"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     aria-hidden="true">
+
+                                    <rect x="3" y="3"
+                                          width="6" height="6"
+                                          rx="1"/>
+
+                                    <rect x="15" y="3"
+                                          width="6" height="6"
+                                          rx="1"/>
+
+                                    <rect x="3" y="15"
+                                          width="6" height="6"
+                                          rx="1"/>
+
+                                    <path d="M15 15h3v3h3v3h-6z"/>
+
+                                    <path d="M12 3v6M3 12h6M12 12h3M21 12v3M12 18v3"/>
+
+                                </svg>
+
+                            </span>
+
+                            <span class="profile-action-text">
+
+                                <strong>Mostrar mi QR</strong>
+
+                                <span>
+                                    Identifícate en las cafeterías.
+                                </span>
+
+                            </span>
+
+                            <span class="profile-action-arrow"
+                                  aria-hidden="true">
+
+                                ›
+
+                            </span>
+
+                        </button>
+
+
+                        <!-- Administrar tarjeta RFID -->
+
+                        <button type="button"
+                                class="profile-action-card"
+                                id="manageCardButton">
+
+                            <span class="profile-action-icon">
+
+                                💳
+
+                            </span>
+
+                            <span class="profile-action-text">
+
+                                <strong>Mi tarjeta RFID</strong>
+
+                                <span>
+                                    Vincula o administra tu tarjeta.
+                                </span>
+
+                            </span>
+
+                            <span class="profile-action-arrow"
+                                  aria-hidden="true">
+
+                                ›
+
+                            </span>
+
+                        </button>
+
+
+                        <!-- Información de seguridad -->
+
+                        <div class="profile-identity-notice">
+
+                            <span aria-hidden="true">🔒</span>
+
+                            <p>
+
+                                Tu identidad COFFI es personal.
+                                No compartas tus credenciales
+                                con otras personas.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 5. LOGROS DEL ESTUDIANTE
+            ================================== -->
+
+            <section class="profile-achievements-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Mis logros</h2>
+
+                        <p class="profile-section-description">
+
+                            Cada granito cuenta,
+                            cada logro tiene una historia.
+
+                        </p>
+
+                    </div>
+
+                    <div class="achievements-counter"
+                         id="achievementsCounter"
+                         aria-live="polite">
+
+                        0 de 6
+
+                    </div>
+
+                </div>
+
+
+                <!-- Progreso general de logros -->
+
+                <div class="achievements-progress">
+
+                    <div class="achievements-progress-header">
+
+                        <span>Tu progreso</span>
+
+                        <strong id="achievementsPercentage">
+
+                            0%
+
+                        </strong>
+
+                    </div>
+
+                    <div class="achievements-progress-track"
+                         id="achievementsProgressTrack"
+                         role="progressbar"
+                         aria-label="Progreso de logros"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="0">
+
+                        <div class="achievements-progress-fill"
+                             id="achievementsProgressFill">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Los logros se generarán con JavaScript -->
+
+                <div class="achievements-grid"
+                     id="achievementsList">
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 6. INFORMACIÓN DE LA CUENTA
+            ================================== -->
+
+            <section class="profile-account-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Mi cuenta</h2>
+
+                        <p class="profile-section-description">
+
+                            Administra tu información y preferencias.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DATOS PERSONALES -->
+
+                <details class="profile-account-panel">
+
+                    <summary class="profile-account-summary">
+
+                        <span class="profile-account-icon">
+
+                            👤
+
+                        </span>
+
+                        <span class="profile-account-heading">
+
+                            <strong>Mis datos personales</strong>
+
+                            <span>
+                                Consulta y actualiza tu información.
+                            </span>
+
+                        </span>
+
+                        <span class="profile-account-arrow"
+                            aria-hidden="true">
+
+                            ›
+
+                        </span>
+
+                    </summary>
+
+
+                    <div class="profile-account-content">
+
+                        <div class="profile-data-grid">
+
+                            <!-- Nombre del estudiante -->
+
+                            <div class="profile-data-item">
+
+                                <span>Nombre completo</span>
+
+                                <strong id="personalFullName">
+
+                                    Estudiante COFFI
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Matrícula institucional -->
+
+                            <div class="profile-data-item">
+
+                                <span>Matrícula</span>
+
+                                <strong id="personalEnrollment">
+
+                                    Sin información
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Carrera del estudiante -->
+
+                            <div class="profile-data-item">
+
+                                <span>Carrera</span>
+
+                                <strong id="personalCareer">
+
+                                    Sin información
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Correo institucional -->
+
+                            <div class="profile-data-item">
+
+                                <span>Correo institucional</span>
+
+                                <strong id="personalEmail">
+
+                                    Sin información
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Botón para editar información -->
+
+                        <button type="button"
+                                class="profile-primary-button"
+                                id="editPersonalDataButton">
+
+                            Editar información
+
+                        </button>
+
+                    </div>
+
+                </details>
+
+
+                <!-- SEGURIDAD -->
+
+                <details class="profile-account-panel">
+
+                    <summary class="profile-account-summary">
+
+                        <span class="profile-account-icon">
+
+                            🔒
+
+                        </span>
+
+                        <span class="profile-account-heading">
+
+                            <strong>Seguridad de mi cuenta</strong>
+
+                            <span>
+                                Protege tu identidad COFFI.
+                            </span>
+
+                        </span>
+
+                        <span class="profile-account-arrow"
+                              aria-hidden="true">
+
+                            ›
+
+                        </span>
+
+                    </summary>
+
+
+                    <div class="profile-account-content">
+
+                        <div class="profile-security-item">
+
+                            <div>
+
+                                <h4>Contraseña</h4>
+
+                                <p>
+
+                                    Administra la contraseña
+                                    de tu cuenta.
+
+                                </p>
+
+                            </div>
+
+                            <button type="button"
+                                    class="profile-secondary-button"
+                                    id="changePasswordButton">
+
+                                Cambiar contraseña
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="profile-security-item">
+
+                            <div>
+
+                                <h4>Correo institucional</h4>
+
+                                <p id="emailVerificationStatus">
+
+                                    Verificación simulada en la demo.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+
+                <!-- CONFIGURACIÓN -->
+
+                <details class="profile-account-panel">
+
+                    <summary class="profile-account-summary">
+
+                        <span class="profile-account-icon">
+
+                            ⚙️
+
+                        </span>
+
+                        <span class="profile-account-heading">
+
+                            <strong>Configuración</strong>
+
+                            <span>
+                                Personaliza tu experiencia COFFI.
+                            </span>
+
+                        </span>
+
+                        <span class="profile-account-arrow"
+                              aria-hidden="true">
+
+                            ›
+
+                        </span>
+
+                    </summary>
+
+
+                    <div class="profile-account-content">
+
+
+                        <!-- Notificaciones de recompensas -->
+
+                        <label class="profile-setting-item">
+
+                            <span class="profile-setting-text">
+
+                                <strong>
+
+                                    Avisos de recompensas
+
+                                </strong>
+
+                                <span>
+
+                                    Recibe información sobre
+                                    nuevas recompensas.
+
+                                </span>
+
+                            </span>
+
+                            <span class="profile-switch">
+
+                                <input type="checkbox"
+                                       id="rewardNotifications"
+                                       checked>
+
+                                <span class="profile-switch-slider">
+
+                                </span>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- Recordatorios de racha -->
+
+                        <label class="profile-setting-item">
+
+                            <span class="profile-setting-text">
+
+                                <strong>
+
+                                    Recordatorios de racha
+
+                                </strong>
+
+                                <span>
+
+                                    Recuerda mantener viva
+                                    tu racha COFFI.
+
+                                </span>
+
+                            </span>
+
+                            <span class="profile-switch">
+
+                                <input type="checkbox"
+                                       id="streakNotifications"
+                                       checked>
+
+                                <span class="profile-switch-slider">
+
+                                </span>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- Animaciones -->
+
+                        <label class="profile-setting-item">
+
+                            <span class="profile-setting-text">
+
+                                <strong>
+
+                                    Animaciones COFFI
+
+                                </strong>
+
+                                <span>
+
+                                    Disfruta las animaciones
+                                    y celebraciones.
+
+                                </span>
+
+                            </span>
+
+                            <span class="profile-switch">
+
+                                <input type="checkbox"
+                                       id="profileAnimations"
+                                       checked>
+
+                                <span class="profile-switch-slider">
+
+                                </span>
+
+                            </span>
+
+                        </label>
+
+
+                        <p class="profile-settings-message"
+                           id="profileSettingsMessage"
+                           role="status"
+                           hidden>
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </section>
+
+
+            <!-- =================================
+                 7. CERRAR SESIÓN
+            ================================== -->
+
+            <section class="profile-logout-section">
+
+                <div class="profile-logout-information">
+
+                    <div class="profile-logout-icon">
+
+                        🚪
+
+                    </div>
+
+                    <div>
+
+                        <h3>¿Terminaste por hoy?</h3>
+
+                        <p>
+
+                            ¡Nos vemos en tu próxima taza!
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="profile-logout-button"
+                        id="profileLogoutButton">
+
+                    Cerrar sesión
+
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 8. AVISO DE DEMOSTRACIÓN
+            ================================== -->
+
+            <section class="profile-demo-notice">
+
+                <span aria-hidden="true">ℹ️</span>
+
+                <p>
+
+                    Esta pantalla forma parte de la demostración
+                    de COFFI. Los datos personales, estadísticas,
+                    logros, tarjetas RFID y códigos QR son simulados.
+
+                </p>
+
+            </section>
+
+
+            <!-- =================================
+                 9. PIE DE PÁGINA
+            ================================== -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+
+                    COFFI © 2026 | Sistema de fidelización
+
+                </p>
+
+                <p>
+
+                    Hecho para la comunidad del ITA ☕
+
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================
+         10. VENTANA DEL CÓDIGO QR
+    ====================================== -->
+
+    <dialog class="profile-modal"
+            id="profileQRModal"
+            aria-labelledby="profileQRTitle">
+
+        <div class="profile-modal-content">
+
+            <button type="button"
+                    class="profile-modal-close"
+                    data-close-modal="profileQRModal"
+                    aria-label="Cerrar código QR">
+
+                &times;
+
+            </button>
+
+            <img src="../assets/images/coffi-ilustracion.png"
+                 class="profile-modal-mascot"
+                 alt="Mascota COFFI">
+
+            <h2 id="profileQRTitle">
+
+                ¡Tu identidad COFFI!
+
+            </h2>
+
+            <p class="profile-modal-description">
+
+                Presenta tu código al personal de la cafetería.
+
+            </p>
+
+
+            <!-- Espacio para el QR de demostración -->
+
+            <div class="profile-qr-container"
+                 id="profileQRContainer">
+
+                <div id="profileQRCode"></div>
+
+            </div>
+
+            <strong id="profileQRStudentName">
+
+                Estudiante COFFI
+
+            </strong>
+
+            <p id="profileQRIdentifier">
+
+                Identificador de demostración
+
+            </p>
+
+            <p class="profile-modal-notice">
+
+                Código de demostración.
+                No válido para operaciones reales.
+
+            </p>
+
+            <button type="button"
+                    class="profile-primary-button"
+                    data-close-modal="profileQRModal">
+
+                ¡Listo!
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================
+         11. VENTANA DE TARJETA RFID
+    ====================================== -->
+
+    <dialog class="profile-modal"
+            id="profileRFIDModal"
+            aria-labelledby="profileRFIDTitle">
+
+        <div class="profile-modal-content">
+
+            <button type="button"
+                    class="profile-modal-close"
+                    data-close-modal="profileRFIDModal"
+                    aria-label="Cerrar administración de tarjeta">
+
+                &times;
+
+            </button>
+
+            <img src="../assets/images/coffi-ilustracion.png"
+                 class="profile-modal-mascot"
+                 alt="Mascota COFFI">
+
+            <h2 id="profileRFIDTitle">
+
+                Mi tarjeta COFFI
+
+            </h2>
+
+            <p class="profile-modal-description">
+
+                Administra la tarjeta vinculada a tu cuenta.
+
+            </p>
+
+
+            <!-- Estado actual de la tarjeta -->
+
+            <div class="profile-rfid-summary">
+
+                <span class="profile-rfid-icon">
+
+                    💳
+
+                </span>
+
+                <strong id="modalRFIDStatus">
+
+                    Sin tarjeta vinculada
+
+                </strong>
+
+                <p id="modalRFIDNumber">
+
+                    Sin identificador
+
+                </p>
+
+            </div>
+
+
+            <!-- Formulario de vinculación -->
+
+            <form id="linkRFIDForm">
+
+                <div class="profile-form-group">
+
+                    <label for="rfidCardInput">
+
+                        Identificador de tarjeta
+
+                    </label>
+
+                    <input type="text"
+                           id="rfidCardInput"
+                           placeholder="COFFI-ITA-0001"
+                           maxlength="40"
+                           autocomplete="off"
+                           required>
+
+                </div>
+
+                <p class="profile-form-error"
+                   id="rfidFormError"
+                   role="alert"
+                   hidden>
+
+                </p>
+
+                <button type="submit"
+                        class="profile-primary-button">
+
+                    Vincular tarjeta
+
+                </button>
+
+            </form>
+
+
+            <!-- Desvincular tarjeta existente -->
+
+            <button type="button"
+                    class="profile-danger-button"
+                    id="unlinkRFIDButton"
+                    hidden>
+
+                Desvincular tarjeta
+
+            </button>
+
+            <p class="profile-modal-notice">
+
+                Vinculación simulada.
+                No requiere un lector RFID físico.
+
+            </p>
+
+        </div>
+
+    </dialog>
+
+
+
+    <!-- =====================================
+        12. EDITAR DATOS PERSONALES
+    ====================================== -->
+
+    <dialog class="profile-modal"
+            id="personalDataModal"
+            aria-labelledby="personalDataTitle">
+
+        <div class="profile-modal-content">
+
+            <button type="button"
+                    class="profile-modal-close"
+                    data-close-modal="personalDataModal"
+                    aria-label="Cerrar edición de datos">
+
+                &times;
+
+            </button>
+
+            <h2 id="personalDataTitle">
+
+                Mis datos personales
+
+            </h2>
+
+            <p class="profile-modal-description">
+
+                Mantén actualizada tu información.
+
+            </p>
+
+            <form id="personalDataForm">
+
+
+                <!-- Editar nombre -->
+
+                <div class="profile-form-group">
+
+                    <label for="editFullName">
+
+                        Nombre completo
+
+                    </label>
+
+                    <input type="text"
+                        id="editFullName"
+                        maxlength="120"
+                        autocomplete="name"
+                        required>
+
+                </div>
+
+
+                <!-- Editar carrera -->
+
+                <div class="profile-form-group">
+
+                    <label for="editCareer">
+
+                        Carrera
+
+                    </label>
+
+                    <select id="editCareer" required>
+
+                        <option value="">
+
+                            Selecciona tu carrera
+
+                        </option>
+
+                        <!-- Las carreras se cargarán con JavaScript -->
+
+                    </select>
+
+                </div>
+
+
+                <!-- Información sobre datos protegidos -->
+
+                <p class="profile-form-help">
+
+                    Por seguridad, la matrícula y el correo
+                    institucional no pueden modificarse
+                    directamente desde el perfil.
+
+                </p>
+
+
+                <!-- Mensajes de error -->
+
+                <p class="profile-form-error"
+                id="personalDataError"
+                role="alert"
+                hidden>
+
+                </p>
+
+
+                <!-- Botones de acción -->
+
+                <div class="profile-modal-actions">
+
+                    <button type="submit"
+                            class="profile-primary-button">
+
+                        Guardar cambios
+
+                    </button>
+
+                    <button type="button"
+                            class="profile-secondary-button"
+                            data-close-modal="personalDataModal">
+
+                        Cancelar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================
+         14. CAMBIAR CONTRASEÑA
+    ====================================== -->
+
+    <dialog class="profile-modal"
+            id="changePasswordModal"
+            aria-labelledby="changePasswordTitle">
+
+        <div class="profile-modal-content">
+
+            <button type="button"
+                    class="profile-modal-close"
+                    data-close-modal="changePasswordModal"
+                    aria-label="Cerrar cambio de contraseña">
+
+                &times;
+
+            </button>
+
+            <h2 id="changePasswordTitle">
+
+                Cambiar contraseña
+
+            </h2>
+
+            <p class="profile-modal-description">
+
+                Mantén protegida tu cuenta COFFI.
+
+            </p>
+
+            <form id="changePasswordForm">
+
+                <div class="profile-form-group">
+
+                    <label for="currentPassword">
+
+                        Contraseña actual
+
+                    </label>
+
+                    <input type="password"
+                           id="currentPassword"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="newPassword">
+
+                        Nueva contraseña
+
+                    </label>
+
+                    <input type="password"
+                           id="newPassword"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="confirmNewPassword">
+
+                        Confirmar nueva contraseña
+
+                    </label>
+
+                    <input type="password"
+                           id="confirmNewPassword"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+
+                </div>
+
+                <p class="profile-form-help">
+
+                    Utiliza al menos ocho caracteres.
+                    Para la demo, utiliza contraseñas ficticias.
+
+                </p>
+
+                <p class="profile-form-error"
+                   id="changePasswordError"
+                   role="alert"
+                   hidden>
+
+                </p>
+
+                <div class="profile-modal-actions">
+
+                    <button type="submit"
+                            class="profile-primary-button">
+
+                        Actualizar contraseña
+
+                    </button>
+
+                    <button type="button"
+                            class="profile-secondary-button"
+                            data-close-modal="changePasswordModal">
+
+                        Cancelar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================
+         15. VENTANA DE CONFIRMACIÓN
+    ====================================== -->
+
+    <dialog class="profile-modal"
+            id="profileConfirmationModal"
+            aria-labelledby="profileConfirmationTitle">
+
+        <div class="profile-modal-content">
+
+            <img src="../assets/images/coffi-ilustracion.png"
+                 class="profile-modal-mascot"
+                 alt="Mascota COFFI">
+
+            <h2 id="profileConfirmationTitle">
+
+                ¿Estás seguro?
+
+            </h2>
+
+            <p class="profile-modal-description"
+               id="profileConfirmationMessage">
+
+                Confirma esta acción para continuar.
+
+            </p>
+
+            <div class="profile-modal-actions">
+
+                <button type="button"
+                        class="profile-primary-button"
+                        id="profileConfirmAction">
+
+                    Confirmar
+
+                </button>
+
+                <button type="button"
+                        class="profile-secondary-button"
+                        id="profileCancelAction">
+
+                    Cancelar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================
+         16. VENTANA DE OPERACIÓN EXITOSA
+    ====================================== -->
+
+    <dialog class="profile-modal profile-success-modal"
+            id="profileSuccessModal"
+            aria-labelledby="profileSuccessTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-success-celebration"
+                 aria-hidden="true">
+
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+
+            </div>
+
+            <img src="../assets/images/coffi-ilustracion.png"
+                 class="profile-modal-mascot"
+                 alt="Mascota COFFI celebrando">
+
+            <div class="profile-success-check"
+                 aria-hidden="true">
+
+                ✓
+
+            </div>
+
+            <h2 id="profileSuccessTitle">
+
+                ¡Todo listo!
+
+            </h2>
+
+            <p class="profile-modal-description"
+               id="profileSuccessMessage">
+
+                Tus cambios se han realizado correctamente.
+
+            </p>
+
+            <button type="button"
+                    class="profile-primary-button"
+                    data-close-modal="profileSuccessModal">
+
+                ¡Perfecto!
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================
+        17. CELEBRACIÓN DE VINCULACIÓN RFID
+    ====================================== -->
+
+    <dialog class="profile-modal rfid-celebration-modal"
+            id="rfidCelebrationModal"
+            aria-labelledby="rfidCelebrationTitle">
+
+        <div class="rfid-celebration-content">
+
+
+            <!-- Lluvia de granos de café -->
+
+            <div class="rfid-celebration-rain"
+                aria-hidden="true">
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <!-- Destellos dorados -->
+
+            <div class="rfid-celebration-sparkles"
+                aria-hidden="true">
+
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+
+            </div>
+
+
+            <!-- Mascota original dando un LIKE -->
+
+            <div class="rfid-celebration-mascot">
+
+                <img src="../assets/images/coffi-like.png"
+                    alt="Mascota COFFI celebrando con el pulgar levantado">
+
+            </div>
+
+
+            <!-- Título de celebración -->
+
+            <h2 id="rfidCelebrationTitle">
+
+                ¡BIEN HECHO!
+
+            </h2>
+
+            <p class="rfid-celebration-subtitle">
+
+                ¡Tu aventura COFFI acaba de comenzar!
+
+            </p>
+
+
+            <!-- Confirmación de tarjeta vinculada -->
+
+            <div class="rfid-celebration-status">
+
+                <div class="rfid-celebration-check"
+                    aria-hidden="true">
+
+                    ✓
+
+                </div>
+
+                <strong>
+
+                    Tarjeta vinculada correctamente
+
+                </strong>
+
+                <span id="rfidCelebrationCardNumber">
+
+                    COFFI-ITA-0001
+
+                </span>
+
+            </div>
+
+
+            <!-- Mensaje motivacional -->
+
+            <p class="rfid-celebration-message">
+
+                Disfruta tu café favorito, acumula granitos
+                y consigue deliciosas recompensas.
+
+            </p>
+
+
+            <!-- Equivalencia de puntos COFFI -->
+
+            <div class="rfid-celebration-points">
+
+                <div class="rfid-celebration-bean"
+                    aria-hidden="true">
+
+                    <span></span>
+
+                </div>
+
+                <div>
+
+                    <strong>
+
+                        $10 MXN = 1 punto
+
+                    </strong>
+
+                    <p>
+
+                        Cada compra te acerca a una recompensa.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Frase representativa de COFFI -->
+
+            <p class="rfid-celebration-phrase">
+
+                ¡Cada granito cuenta!
+
+            </p>
+
+
+            <!-- Ir a la pantalla de cafeterías -->
+
+            <a href="cafeterias.html"
+            class="rfid-celebration-button">
+
+                ¡Vamos por un café! ☕
+
+            </a>
+
+
+            <!-- Permanecer en Mi perfil -->
+
+            <button type="button"
+                    class="rfid-celebration-later"
+                    data-close-modal="rfidCelebrationModal">
+
+                Quizás más tarde
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================
+         18. ARCHIVO JAVASCRIPT
+    ====================================== -->
+    <script src="../js/api.js"></script>
+    <script src="../js/sesion.js"></script>
+    <script src="../js/perfil.js"></script>
+
+</body>
+</html>

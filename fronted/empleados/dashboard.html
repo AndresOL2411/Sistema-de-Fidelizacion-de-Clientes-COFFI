@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COFFI | Panel de empleado</title>
+
+    <link rel="stylesheet" href="../css/empleados.css">
+</head>
+
+<body class="pos-dashboard">
+
+    <!-- BARRA SUPERIOR -->
+    <header class="pos-header">
+
+        <h1>coffi.</h1>
+
+        <h2>Panel de empleados</h2>
+
+        <button id="cerrarSesion">
+            Cerrar sesión
+        </button>
+
+    </header>
+
+    <main class="pos-layout">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="pos-sidebar">
+
+            <!-- PERFIL DEL EMPLEADO -->
+            <section id="perfilEmpleado">
+
+                <h2>Mi perfil</h2>
+
+                <p>
+                    <strong>Nombre:</strong>
+                    <span id="nombreEmpleado">Cargando...</span>
+                </p>
+
+                <p>
+                    <strong>Correo:</strong>
+                    <span id="correoEmpleado">Cargando...</span>
+                </p>
+
+                <p>
+                    <strong>Puesto:</strong>
+                    <span id="puestoEmpleado">Cargando...</span>
+                </p>
+
+                <p>
+                    <strong>Cafetería:</strong>
+                    <span id="cafeteriaEmpleado">Cargando...</span>
+                </p>
+
+                <p>
+                    <strong>Ubicación:</strong>
+                    <span id="ubicacionEmpleado">Cargando...</span>
+                </p>
+
+            </section>
+
+            <!-- OPERACIONES -->
+            <section class="pos-nav">
+
+                <h2>Operaciones</h2>
+
+                <button id="btnRegistrarCompra">
+                    Registrar compra
+                </button>
+
+                <button id="btnConsultarRecompensas">
+                    Consultar recompensas
+                </button>
+
+                <button id="btnRegistrarCanje">
+                    Registrar canje
+                </button>
+
+                <button id="btnEntregarRecompensa">
+                    Entregar recompensa
+                </button>
+
+                <button id="btnCanjesPendientes">
+                    Canjes pendientes
+                </button>
+
+                <button id="btnHistorialVentas">
+                    Historial de ventas
+                </button>
+
+            </section>
+
+            <div class="pos-footer">
+                COFFI · ITA
+            </div>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="pos-workspace">
+
+            <!-- BIENVENIDA -->
+            <div class="pos-welcome">
+
+                <small>COFFI / PUNTO DE VENTA</small>
+
+                <h2>Bienvenido a tu cafetería</h2>
+
+                <p>
+                    Gestiona las operaciones desde un solo lugar.
+                </p>
+
+            </div>
+
+            <!-- ACCESOS RÁPIDOS -->
+            <div class="pos-shortcuts">
+
+                <button data-target="btnRegistrarCompra">
+                    <span class="pos-icon">＋</span>
+                    Registrar compra
+                </button>
+
+                <button data-target="btnRegistrarCanje">
+                    <span class="pos-icon">◇</span>
+                    Registrar canje
+                </button>
+
+                <button data-target="btnCanjesPendientes">
+                    <span class="pos-icon">◷</span>
+                    Canjes pendientes
+                </button>
+
+            </div>
+
+            <!-- CONTENIDO DINÁMICO -->
+            <section id="contenidoOperacion">
+
+                <h2>Información</h2>
+
+                <p>Selecciona una operación para comenzar.</p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT ORIGINAL -->
+    <script src="../js/api.js"></script>
+    <script src="../js/dashboard-empleados.js"></script>
+
+    <!-- NAVEGACIÓN VISUAL -->
+    <script>
+
+        document.querySelectorAll(".pos-shortcuts button")
+            .forEach(boton => {
+
+                boton.addEventListener("click", () => {
+
+                    document.getElementById(
+                        boton.dataset.target
+                    ).click();
+
+                });
+
+            });
+
+        document.querySelectorAll(".pos-nav button")
+            .forEach(boton => {
+
+                boton.addEventListener("click", () => {
+
+                    document.querySelectorAll(".pos-nav button")
+                        .forEach(elemento => {
+                            elemento.classList.remove("activo");
+                        });
+
+                    boton.classList.add("activo");
+
+                });
+
+            });
+
+    </script>
+
+</body>
+</html>

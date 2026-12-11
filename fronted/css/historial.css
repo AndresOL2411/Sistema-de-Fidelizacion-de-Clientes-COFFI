@@ -1,0 +1,240 @@
+
+/* =========================================
+   COFFI - HISTORIAL DE COMPRAS
+   Archivo: historial.css
+
+   Los estilos generales se obtienen
+   directamente de dashboard.css.
+========================================= */
+
+
+/* =========================================
+   1. TARJETA DE ÚLTIMA COMPRA
+========================================= */
+
+.last-purchase-icon {
+    background: linear-gradient(135deg, #fff2d7, #f5d9a8);
+}
+
+.last-purchase-icon .mini-cup {
+    margin-right: 8px;
+}
+
+.last-purchase-card h2 {
+    font-size: 21px;
+}
+
+
+/* =========================================
+   2. DESCRIPCIÓN DEL HISTORIAL
+========================================= */
+
+.history-description {
+    font-size: 12px;
+    color: #89766d;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   3. FILTRO DE COMPRAS
+========================================= */
+
+.history-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-filter label {
+    font-size: 12px;
+    color: #89766d;
+}
+
+.history-filter select {
+    padding: 10px 14px;
+    border: 1px solid #eee6df;
+    border-radius: 9px;
+    background-color: #f8f5f0;
+    color: #4e342e;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.25s;
+}
+
+.history-filter select:focus {
+    border-color: #a87954;
+}
+
+
+/* =========================================
+   4. LISTA DE COMPRAS
+========================================= */
+
+.purchase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.purchase-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px;
+    background-color: #f8f5f0;
+    border: 1px solid #eee6df;
+    border-radius: 12px;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.purchase-item:hover {
+    transform: translateY(-2px);
+    border-color: #a87954;
+}
+
+.purchase-information {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.purchase-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8eee1;
+    border-radius: 12px;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.purchase-details h3 {
+    font-size: 14px;
+    color: #4e342e;
+    margin-bottom: 5px;
+}
+
+.purchase-details p {
+    font-size: 12px;
+    color: #89766d;
+    line-height: 1.5;
+}
+
+.purchase-reward {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.purchase-reward h3 {
+    font-size: 16px;
+    color: #795548;
+    margin-bottom: 5px;
+}
+
+.purchase-reward p {
+    font-size: 11px;
+    color: #89766d;
+}
+
+
+/* =========================================
+   5. HISTORIAL VACÍO
+========================================= */
+
+.history-section {
+    min-height: 350px;
+}
+
+.empty-history {
+    padding: 55px 15px;
+}
+
+.empty-history[hidden] {
+    display: none;
+}
+
+
+/* =========================================
+   6. ADAPTACIÓN PARA TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .history-summary .purchases-card {
+        grid-column: auto;
+    }
+
+    .history-summary .last-purchase-card {
+        grid-column: span 2;
+    }
+
+}
+
+
+/* =========================================
+   7. ADAPTACIÓN PARA CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .history-summary .last-purchase-card {
+        grid-column: auto;
+    }
+
+    .history-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .history-filter {
+        width: 100%;
+    }
+
+    .history-filter select {
+        flex: 1;
+    }
+
+    .purchase-item {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .purchase-information {
+        gap: 9px;
+    }
+
+    .purchase-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .purchase-details h3 {
+        font-size: 12px;
+    }
+
+    .purchase-details p {
+        font-size: 11px;
+    }
+
+    .purchase-reward h3 {
+        font-size: 13px;
+    }
+
+    .purchase-reward p {
+        font-size: 10px;
+    }
+
+    .empty-history {
+        padding: 35px 10px;
+    }
+
+}

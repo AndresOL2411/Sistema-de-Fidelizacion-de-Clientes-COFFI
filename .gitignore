@@ -1,0 +1,13 @@
+# Entorno virtual de Python
+.venv/
+.venv_respaldo/
+
+# Configuraciones privadas
+.env
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Datos de prueba con hashes de contraseñas
+database/06_Datos_Usuarios_Estudiantes_Empleados.sql

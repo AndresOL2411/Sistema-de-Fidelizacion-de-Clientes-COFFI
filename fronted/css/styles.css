@@ -1,0 +1,843 @@
+
+/* =====================================================
+   1. VARIABLES GLOBALES DE COLORES Y DISEÑO
+   Aquí definimos los colores principales de COFFI.
+   Así podemos cambiar la identidad visual fácilmente.
+===================================================== */
+
+:root {
+
+    /* Colores principales */
+    --coffee-dark: #48291E;
+    --coffee-medium: #70432F;
+    --coffee-light: #A66F4D;
+
+    /* Colores complementarios */
+    --caramel: #C58B5B;
+    --cream: #F8F0E3;
+    --cream-light: #FFFDF9;
+    --white: #FFFFFF;
+
+    /* Colores para mensajes */
+    --success: #287A48;
+    --error: #B23A32;
+
+    /* Sombras */
+    --shadow: 0 15px 45px rgba(72, 41, 30, 0.12);
+
+    /* Bordes redondeados */
+    --radius-large: 24px;
+    --radius-medium: 12px;
+
+}
+
+
+/* =====================================================
+   2. CONFIGURACIÓN GENERAL
+   Se aplica a todos los elementos de la página.
+===================================================== */
+
+* {
+
+    /* Evita que el padding y el borde aumenten el tamaño */
+    box-sizing: border-box;
+
+    /* Elimina los márgenes y espacios predeterminados */
+    margin: 0;
+    padding: 0;
+
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    /* Tipo de letra general */
+    font-family: 'DM Sans', Arial, sans-serif;
+
+    /* Color de fondo de la página */
+    background-color: var(--cream);
+
+    /* Color general del texto */
+    color: var(--coffee-dark);
+
+    /* Altura mínima de toda la pantalla */
+    min-height: 100vh;
+
+}
+
+
+/* =====================================================
+   3. CONTENEDOR PRINCIPAL
+   Divide la pantalla en dos columnas:
+   izquierda: ilustración
+   derecha: formulario
+===================================================== */
+
+.login-container {
+
+    /* Activa el sistema de distribución flexible */
+    display: grid;
+
+    /* Dos columnas del mismo tamaño */
+    grid-template-columns: 1fr 1fr;
+
+    /* Ancho máximo del contenido */
+    max-width: 1150px;
+
+    /* Altura mínima */
+    min-height: 680px;
+
+    /* Centra el contenedor horizontalmente */
+    margin: 40px auto;
+
+    /* Fondo blanco */
+    background-color: var(--white);
+
+    /* Bordes redondeados */
+    border-radius: var(--radius-large);
+
+    /* Oculta cualquier elemento que sobresalga */
+    overflow: hidden;
+
+    /* Sombra exterior */
+    box-shadow: var(--shadow);
+
+}
+
+
+/* =====================================================
+   4. PANEL IZQUIERDO
+   Área donde aparece la identidad visual de COFFI.
+===================================================== */
+
+.welcome-panel {
+
+    /* Fondo con degradado de tonos café */
+    background: linear-gradient(
+        145deg,
+        #D9A477,
+        #B77B50,
+        #89563D
+    );
+
+    /* Centra la ilustración */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Permite posicionar elementos decorativos */
+    position: relative;
+
+    /* Evita que los elementos decorativos salgan */
+    overflow: hidden;
+
+    /* Espacio interno */
+    padding: 40px;
+
+}
+
+
+/* Círculo decorativo de fondo */
+
+.welcome-panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 380px;
+    height: 380px;
+
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.10);
+
+    top: -100px;
+    left: -100px;
+
+}
+
+
+/* Segundo círculo decorativo */
+
+.welcome-panel::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    background-color: rgba(72, 41, 30, 0.10);
+
+    bottom: -90px;
+    right: -70px;
+
+}
+
+
+/* Contenedor de la ilustración */
+
+.illustration-container {
+
+    /* Mantiene la imagen encima de los círculos */
+    position: relative;
+    z-index: 1;
+
+    /* Ocupa todo el espacio disponible */
+    width: 100%;
+    max-width: 440px;
+
+    /* Centra la imagen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+/* Imagen original de COFFI */
+
+.coffi-illustration {
+
+    /* Nunca supera el ancho del contenedor */
+    width: 100%;
+    max-width: 430px;
+
+    /* Mantiene las proporciones originales */
+    height: auto;
+
+    /* Evita que se deforme */
+    object-fit: contain;
+
+    /* Suaviza la aparición de la imagen */
+    display: block;
+
+}
+
+
+/* =====================================================
+   5. PANEL DERECHO
+   Contiene el formulario y los enlaces.
+===================================================== */
+
+.form-panel {
+
+    /* Distribución vertical */
+    display: flex;
+    flex-direction: column;
+
+    /* Centra el contenido */
+    justify-content: center;
+
+    /* Espaciado interior */
+    padding: 55px 65px;
+
+    /* Fondo */
+    background-color: var(--cream-light);
+
+}
+
+
+/* Contenedor principal del formulario */
+
+.form-content {
+
+    /* Limita el ancho para facilitar la lectura */
+    width: 100%;
+    max-width: 390px;
+
+    /* Centra el contenido */
+    margin: 0 auto;
+
+}
+
+
+/* =====================================================
+   6. LOGOTIPO PARA DISPOSITIVOS MÓVILES
+   En computadora permanece oculto.
+===================================================== */
+
+.mobile-brand {
+
+    display: none;
+
+}
+
+
+/* Imagen del logotipo */
+
+.coffi-logo {
+
+    width: 125px;
+    height: auto;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0 auto 25px;
+
+}
+
+
+/* =====================================================
+   7. ENCABEZADO DEL FORMULARIO
+===================================================== */
+
+.form-heading {
+
+    margin-bottom: 35px;
+
+}
+
+
+/* Título principal */
+
+.form-heading h1 {
+
+    color: var(--coffee-dark);
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* Texto debajo del título */
+
+.form-heading p {
+
+    color: #8B756A;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =====================================================
+   8. CAMPOS DEL FORMULARIO
+===================================================== */
+
+.input-group {
+
+    /* Separa cada campo */
+    margin-bottom: 22px;
+
+}
+
+
+/* Etiquetas de los campos */
+
+.input-group label {
+
+    display: block;
+
+    color: var(--coffee-dark);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 9px;
+
+}
+
+
+/* Estilo general de los campos */
+
+.input-group input {
+
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 15px;
+
+    border: 1px solid #E4D8CD;
+
+    border-radius: var(--radius-medium);
+
+    background-color: var(--white);
+
+    color: var(--coffee-dark);
+
+    font-size: 14px;
+
+    outline: none;
+
+    /* Transición al enfocar el campo */
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+}
+
+
+/* Color del texto de ejemplo */
+
+.input-group input::placeholder {
+
+    color: #B5A69C;
+
+}
+
+
+/* Efecto cuando el usuario selecciona un campo */
+
+.input-group input:focus {
+
+    border-color: var(--caramel);
+
+    box-shadow: 0 0 0 3px rgba(197, 139, 91, 0.15);
+
+}
+
+
+/* =====================================================
+   9. CAMPO DE CONTRASEÑA Y BOTÓN MOSTRAR
+===================================================== */
+
+.password-wrapper {
+
+    /* Coloca el campo y el botón en la misma fila */
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+}
+
+
+/* Espacio a la derecha para el botón */
+
+.password-wrapper input {
+
+    padding-right: 85px;
+
+}
+
+
+/* Botón para mostrar u ocultar contraseña */
+
+.toggle-password {
+
+    position: absolute;
+
+    right: 14px;
+
+    background: none;
+
+    border: none;
+
+    color: var(--coffee-light);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+/* Efecto al pasar el cursor */
+
+.toggle-password:hover {
+
+    color: var(--coffee-dark);
+
+}
+
+
+/* =====================================================
+   10. OPCIONES ADICIONALES
+   Recordarme y recuperar contraseña.
+===================================================== */
+
+.form-options {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 5px 0 25px;
+
+    font-size: 12px;
+
+}
+
+
+/* Opción de recordar usuario */
+
+.remember-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #806D62;
+
+    cursor: pointer;
+
+}
+
+
+/* Casilla de recordar */
+
+.remember-option input {
+
+    accent-color: var(--coffee-medium);
+
+    cursor: pointer;
+
+}
+
+
+/* Enlace para recuperar contraseña */
+
+.form-options a {
+
+    color: var(--coffee-light);
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+}
+
+
+/* Efecto al pasar el cursor */
+
+.form-options a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   11. BOTÓN DE INICIAR SESIÓN
+===================================================== */
+
+.login-button {
+
+    width: 100%;
+
+    height: 52px;
+
+    border: none;
+
+    border-radius: var(--radius-medium);
+
+    background-color: var(--coffee-dark);
+
+    color: var(--white);
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, transform 0.2s;
+
+}
+
+
+/* Cambio de color al pasar el cursor */
+
+.login-button:hover {
+
+    background-color: var(--coffee-medium);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* Efecto cuando se presiona el botón */
+
+.login-button:active {
+
+    transform: translateY(0);
+
+}
+
+
+/* =====================================================
+   12. MENSAJES DEL SISTEMA
+   JavaScript utiliza estos estilos para informar
+   si ocurrió un error o si la interfaz funciona.
+===================================================== */
+
+.message {
+
+    min-height: 20px;
+
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    text-align: center;
+
+}
+
+
+/* Mensaje de éxito */
+
+.message.success {
+
+    color: var(--success);
+
+}
+
+
+/* Mensaje de error */
+
+.message.error {
+
+    color: var(--error);
+
+}
+
+
+/* =====================================================
+   13. ENLACES DE REGISTRO
+===================================================== */
+
+.register-link {
+
+    margin-top: 25px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: #806D62;
+
+}
+
+
+/* Enlace principal de registro */
+
+.register-link p a {
+
+    color: var(--coffee-light);
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+}
+
+
+/* Efecto del enlace */
+
+.register-link p a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* Enlace secundario */
+
+.register-secondary {
+
+    display: inline-block;
+
+    margin-top: 12px;
+
+    color: var(--coffee-medium);
+
+    font-size: 12px;
+
+    text-decoration: none;
+
+}
+
+
+/* =====================================================
+   14. PIE DE PÁGINA
+===================================================== */
+
+.form-footer {
+
+    margin-top: 45px;
+
+    text-align: center;
+
+    color: #A18D80;
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   15. ADAPTACIÓN PARA TABLETAS Y PANTALLAS MEDIANAS
+   Se activa cuando el ancho es de 900px o menos.
+===================================================== */
+
+@media (max-width: 900px) {
+
+    /* Reduce el espacio interior del formulario */
+
+    .form-panel {
+
+        padding: 45px 35px;
+
+    }
+
+    /* Reduce el tamaño del título */
+
+    .form-heading h1 {
+
+        font-size: 26px;
+
+    }
+
+}
+
+
+/* =====================================================
+   16. ADAPTACIÓN PARA CELULARES
+   Se activa cuando el ancho es de 650px o menos.
+===================================================== */
+
+@media (max-width: 650px) {
+
+    /* El contenedor deja de tener dos columnas */
+
+    .login-container {
+
+        display: flex;
+
+        flex-direction: column;
+
+        width: 100%;
+
+        min-height: 100vh;
+
+        margin: 0;
+
+        border-radius: 0;
+
+        box-shadow: none;
+
+    }
+
+
+    /* Oculta el panel de ilustración en el celular */
+
+    .welcome-panel {
+
+        display: none;
+
+    }
+
+
+    /* El formulario ocupa toda la pantalla */
+
+    .form-panel {
+
+        flex: 1;
+
+        justify-content: center;
+
+        padding: 35px 25px;
+
+    }
+
+
+    /* Muestra el logotipo en celulares */
+
+    .mobile-brand {
+
+        display: block;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    /* Ajusta el contenido del formulario */
+
+    .form-content {
+
+        max-width: 430px;
+
+    }
+
+
+    /* Ajusta el título */
+
+    .form-heading h1 {
+
+        font-size: 27px;
+
+    }
+
+
+    /* Reduce el espacio del pie de página */
+
+    .form-footer {
+
+        margin-top: 35px;
+
+    }
+
+}
+
+
+/* =====================================================
+   17. ADAPTACIÓN PARA CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    /* Reduce los espacios laterales */
+
+    .form-panel {
+
+        padding: 25px 18px;
+
+    }
+
+
+    /* Reduce el tamaño del título */
+
+    .form-heading h1 {
+
+        font-size: 23px;
+
+    }
+
+
+    /* Permite que las opciones se acomoden */
+
+    .form-options {
+
+        flex-wrap: wrap;
+
+    }
+
+}

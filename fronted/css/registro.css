@@ -1,0 +1,496 @@
+
+/* =========================================
+   COFFI - ESTILOS DE REGISTRO
+   Instituto Tecnológico de Aguascalientes
+========================================= */
+
+/* Variables de colores de COFFI */
+:root {
+    --coffee-dark: #48291E;
+    --coffee-medium: #70432F;
+    --coffee-light: #A66F4D;
+    --caramel: #C58B5B;
+    --cream: #F8F0E3;
+    --cream-light: #FFFDF9;
+    --white: #FFFFFF;
+
+    --success: #287A48;
+    --error: #B23A32;
+
+    --shadow: 0 12px 35px rgba(72, 41, 30, 0.12);
+    --radius: 18px;
+}
+
+/* Reinicio general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuración de la página */
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--coffee-dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+/* Contenedor principal */
+.register-container {
+    width: 100%;
+    max-width: 1150px;
+    min-height: 750px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   PANEL IZQUIERDO
+========================================= */
+
+.welcome-panel {
+    background: linear-gradient(
+        145deg,
+        var(--caramel),
+        var(--coffee-light)
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 45px 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Círculos decorativos */
+.welcome-panel::before,
+.welcome-panel::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.welcome-panel::before {
+    width: 350px;
+    height: 350px;
+    top: -120px;
+    left: -130px;
+}
+
+.welcome-panel::after {
+    width: 280px;
+    height: 280px;
+    bottom: -100px;
+    right: -100px;
+}
+
+/* Ilustración original */
+.illustration-container {
+    width: 100%;
+    max-width: 390px;
+    position: relative;
+    z-index: 1;
+}
+
+.coffi-illustration {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Texto de bienvenida */
+.welcome-text {
+    max-width: 380px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+    color: var(--white);
+}
+
+.welcome-text h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.welcome-text p {
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0.95;
+}
+
+/* =========================================
+   PANEL DERECHO
+========================================= */
+
+.form-panel {
+    background: var(--cream-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 55px;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 470px;
+}
+
+/* Marca para dispositivos móviles */
+.mobile-brand {
+    display: none;
+}
+
+.coffi-logo {
+    width: 95px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Encabezado */
+.form-heading {
+    margin-bottom: 25px;
+}
+
+.institution-label {
+    display: inline-block;
+    color: var(--coffee-light);
+    background: var(--cream);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.form-heading h1 {
+    color: var(--coffee-dark);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.form-heading p {
+    color: #806D62;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Grupos de campos */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--coffee-medium);
+}
+
+/* Campos de texto y selección */
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #E5D8CB;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--coffee-dark);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #B4A69B;
+}
+
+/* Efecto al seleccionar un campo */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--coffee-light);
+    box-shadow: 0 0 0 3px rgba(166, 111, 77, 0.12);
+}
+
+/* Contenedor de contraseñas */
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.password-container .toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    border: none;
+    background: transparent;
+    color: var(--coffee-light);
+    cursor: pointer;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+/* Botón mostrar contraseña */
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: var(--coffee-light);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--coffee-dark);
+}
+
+/* =========================================
+   TÉRMINOS Y CONDICIONES
+========================================= */
+
+.terms-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 3px;
+}
+
+.terms-group input {
+    margin-top: 3px;
+    accent-color: var(--coffee-medium);
+    cursor: pointer;
+}
+
+.terms-group label {
+    color: #806D62;
+    font-size: 12px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.message {
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.message.error {
+    color: var(--error);
+}
+
+.message.success {
+    color: var(--success);
+}
+
+/* =========================================
+   BOTÓN DE REGISTRO
+========================================= */
+
+.register-button {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: var(--coffee-dark);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.register-button:hover {
+    background: var(--coffee-medium);
+    transform: translateY(-2px);
+}
+
+.register-button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   ENLACE PARA INICIAR SESIÓN
+========================================= */
+
+.login-link {
+    text-align: center;
+    margin-top: 23px;
+}
+
+.login-link p {
+    color: #806D62;
+    font-size: 13px;
+}
+
+.login-link a {
+    color: var(--coffee-light);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    color: var(--coffee-dark);
+    text-decoration: underline;
+}
+
+/* Pie de página */
+.form-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.form-footer p {
+    color: #A89A90;
+    font-size: 11px;
+}
+
+/* =========================================
+   ADAPTACIÓN PARA TABLETS
+========================================= */
+
+@media (max-width: 950px) {
+
+    .register-container {
+        grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .form-panel {
+        padding: 35px 30px;
+    }
+
+    .welcome-panel {
+        padding: 30px 20px;
+    }
+
+}
+
+/* =========================================
+   ADAPTACIÓN PARA CELULARES
+========================================= */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 0;
+        align-items: flex-start;
+    }
+
+    .register-container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Ocultamos el panel ilustrado */
+    .welcome-panel {
+        display: none;
+    }
+
+    /* Formulario a pantalla completa */
+    .form-panel {
+        flex: 1;
+        padding: 30px 22px;
+        align-items: flex-start;
+    }
+
+    .form-content {
+        max-width: 480px;
+        margin: auto;
+    }
+
+    /* Mostramos el logo móvil */
+    .mobile-brand {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 25px;
+    }
+
+    .coffi-logo {
+        width: 85px;
+    }
+
+    .form-heading h1 {
+        font-size: 26px;
+    }
+
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .form-panel {
+        padding: 25px 17px;
+    }
+
+    .form-heading h1 {
+        font-size: 23px;
+    }
+
+    .institution-label {
+        font-size: 10px;
+    }
+
+}
+
+/* Ocultar controles automáticos de contraseña del navegador */
+
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+}
+
+/* Evitar controles adicionales en campos de contraseña (esto solo para Microsoft EDGE) */ 
+.password-container input::-ms-reveal {
+    display: none;
+}

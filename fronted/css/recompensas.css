@@ -1,0 +1,2355 @@
+
+/* =========================================
+   COFFI - PANTALLA DE RECOMPENSAS
+   Estilos complementarios de dashboard.css
+========================================= */
+
+
+/* =========================================
+   1. SALDO DE PUNTOS DISPONIBLES
+========================================= */
+
+.rewards-balance {
+    margin-bottom: 25px;
+}
+
+.rewards-balance .stat-card {
+    width: 100%;
+    padding: 25px;
+}
+
+.rewards-balance .stat-information h2 {
+    font-size: 32px;
+}
+
+.rewards-balance .stat-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   2. INFORMACIÓN SOBRE LOS PUNTOS
+========================================= */
+
+.rewards-information {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    background-color: #f8eee1;
+    border: 1px solid #eee6df;
+    border-radius: 14px;
+
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.rewards-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background-color: #ffffff;
+    border-radius: 12px;
+
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.rewards-information h3 {
+    font-size: 14px;
+    color: #4e342e;
+    margin-bottom: 6px;
+}
+
+.rewards-information p {
+    font-size: 12px;
+    color: #89766d;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   3. ENCABEZADO DEL CATÁLOGO
+========================================= */
+
+.rewards-description {
+    font-size: 12px;
+    color: #89766d;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   4. FILTRO POR CAFETERÍA
+========================================= */
+
+.rewards-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rewards-filter label {
+    font-size: 12px;
+    color: #89766d;
+}
+
+.rewards-filter select {
+    padding: 10px 14px;
+
+    border: 1px solid #eee6df;
+    border-radius: 9px;
+
+    background-color: #f8f5f0;
+    color: #4e342e;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: border-color 0.25s;
+}
+
+.rewards-filter select:focus {
+    border-color: #a87954;
+}
+
+
+/* =========================================
+   5. DISTRIBUCIÓN DE LAS RECOMPENSAS
+========================================= */
+
+.rewards-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   6. TARJETAS DE RECOMPENSAS
+========================================= */
+
+.reward-card {
+    display: flex;
+    flex-direction: column;
+
+    background-color: #ffffff;
+
+    border: 1px solid #eee6df;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s,
+        border-color 0.25s;
+}
+
+/* Efecto al pasar el cursor */
+
+.reward-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #a87954;
+
+    box-shadow: 0 6px 18px rgba(62, 39, 35, 0.08);
+}
+
+
+/* =========================================
+   7. IMAGEN DE LA RECOMPENSA
+========================================= */
+
+.reward-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 155px;
+
+    background: linear-gradient(
+        135deg,
+        #f8eee1,
+        #ead4bc
+    );
+
+    overflow: hidden;
+}
+
+/* Imagen real del producto */
+
+.reward-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* Icono provisional si no existe una imagen */
+
+.reward-emoji {
+    font-size: 65px;
+}
+
+
+/* =========================================
+   8. ETIQUETA DE LA CAFETERÍA
+========================================= */
+
+.reward-cafeteria {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    padding: 6px 10px;
+
+    background-color: #ffffff;
+    color: #795548;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   9. INFORMACIÓN DEL PRODUCTO
+========================================= */
+
+.reward-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 18px;
+}
+
+.reward-content h3 {
+    font-size: 16px;
+    color: #4e342e;
+
+    margin-bottom: 8px;
+}
+
+.reward-description {
+    font-size: 12px;
+    color: #89766d;
+
+    line-height: 1.6;
+
+    margin-bottom: 16px;
+}
+
+
+/* =========================================
+   10. COSTO EN PUNTOS
+========================================= */
+
+.reward-cost {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 15px;
+}
+
+.reward-cost .stat-icon {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 9px;
+
+    flex-shrink: 0;
+}
+
+/* Adaptación del grano de café original */
+
+.reward-cost .bean-art {
+    transform: rotate(35deg) scale(0.55);
+}
+
+.reward-cost strong {
+    font-size: 18px;
+    color: #795548;
+}
+
+.reward-cost span {
+    font-size: 12px;
+    color: #89766d;
+}
+
+
+/* =========================================
+   11. BARRA DE PROGRESO
+========================================= */
+
+.reward-progress {
+    margin-top: auto;
+    margin-bottom: 16px;
+}
+
+.progress-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+
+    font-size: 11px;
+    color: #89766d;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+
+    background-color: #eee6df;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #a87954,
+        #795548
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.5s ease;
+}
+
+.reward-missing-points {
+    margin-top: 8px;
+
+    font-size: 11px;
+    color: #89766d;
+}
+
+
+/* =========================================
+   12. RECOMPENSA ALCANZADA
+========================================= */
+
+.reward-card.available {
+    border-color: #a3b89b;
+}
+
+.reward-card.available .progress-fill {
+    background: linear-gradient(
+        90deg,
+        #91b185,
+        #64875a
+    );
+}
+
+.reward-card.available .reward-missing-points {
+    color: #64875a;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   13. BOTÓN DE CANJE
+========================================= */
+
+.redeem-button {
+    width: 100%;
+
+    padding: 12px 15px;
+
+    background-color: #795548;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s,
+        transform 0.25s;
+}
+
+.redeem-button:not(:disabled):hover {
+    background-color: #5d4037;
+
+    transform: translateY(-2px);
+}
+
+.redeem-button:not(:disabled):active {
+    transform: translateY(0);
+}
+
+.redeem-button:focus-visible {
+    outline: 2px solid #a87954;
+    outline-offset: 3px;
+}
+
+/* Botón bloqueado por falta de puntos */
+
+.redeem-button:disabled {
+    background-color: #eee6df;
+    color: #89766d;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   14. HISTORIAL DE CANJES
+========================================= */
+
+.redemption-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.redemption-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding: 16px;
+
+    background-color: #f8f5f0;
+
+    border: 1px solid #eee6df;
+    border-radius: 12px;
+
+    transition: border-color 0.25s;
+}
+
+.redemption-item:hover {
+    border-color: #a87954;
+}
+
+.redemption-information {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    min-width: 0;
+}
+
+.redemption-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background-color: #f8eee1;
+
+    border-radius: 12px;
+
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.redemption-details h3 {
+    font-size: 14px;
+    color: #4e342e;
+
+    margin-bottom: 5px;
+}
+
+.redemption-details p {
+    font-size: 12px;
+    color: #89766d;
+
+    line-height: 1.5;
+}
+
+.redemption-points {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.redemption-points h3 {
+    font-size: 15px;
+    color: #795548;
+
+    margin-bottom: 5px;
+}
+
+.redemption-points p {
+    font-size: 11px;
+    color: #89766d;
+}
+
+
+/* =========================================
+   15. MENSAJES DE ESTADO VACÍO
+========================================= */
+
+.rewards-page .rewards-empty,
+.rewards-page .activity-empty {
+    padding: 35px 15px;
+}
+
+/* Ocultar los mensajes cuando existan datos */
+
+.rewards-page [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   16. ADAPTACIÓN A TABLETAS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .rewards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reward-image {
+        height: 145px;
+    }
+
+}
+
+
+/* =========================================
+   17. ADAPTACIÓN A CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .rewards-balance .stat-card {
+        padding: 18px;
+    }
+
+    .rewards-balance .stat-information h2 {
+        font-size: 28px;
+    }
+
+    .rewards-balance .stat-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .rewards-information {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .rewards-information h3 {
+        font-size: 13px;
+    }
+
+    .rewards-information p {
+        font-size: 11px;
+    }
+
+    .rewards-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rewards-filter {
+        width: 100%;
+    }
+
+    .rewards-filter select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .rewards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .reward-image {
+        height: 125px;
+    }
+
+    .reward-emoji {
+        font-size: 48px;
+    }
+
+    .reward-content {
+        padding: 12px;
+    }
+
+    .reward-content h3 {
+        font-size: 14px;
+    }
+
+    .reward-description {
+        font-size: 11px;
+    }
+
+    .reward-cost strong {
+        font-size: 16px;
+    }
+
+    .reward-cafeteria {
+        top: 8px;
+        left: 8px;
+
+        padding: 5px 8px;
+
+        font-size: 9px;
+    }
+
+    .redeem-button {
+        font-size: 12px;
+    }
+
+    .redemption-item {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .redemption-information {
+        gap: 9px;
+    }
+
+    .redemption-icon {
+        width: 40px;
+        height: 40px;
+
+        font-size: 19px;
+    }
+
+    .redemption-details h3 {
+        font-size: 12px;
+    }
+
+    .redemption-details p {
+        font-size: 11px;
+    }
+
+    .redemption-points h3 {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   18. CELULARES DE PANTALLA PEQUEÑA
+========================================= */
+
+@media (max-width: 480px) {
+
+    .rewards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reward-image {
+        height: 165px;
+    }
+
+    .reward-content {
+        padding: 16px;
+    }
+
+    .reward-emoji {
+        font-size: 60px;
+    }
+
+}
+
+
+/* =========================================
+   19. ACCESIBILIDAD DE ANIMACIONES
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reward-card,
+    .progress-fill,
+    .redeem-button {
+        transition: none;
+    }
+
+    .reward-card:hover,
+    .redeem-button:not(:disabled):hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   20. VENTANAS PERSONALIZADAS DE COFFI
+========================================= */
+
+.coffi-modal {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 460px;
+    max-height: 92vh;
+    max-height: 92dvh;
+
+    margin: auto;
+    padding: 0;
+
+    background-color: #fffaf4;
+    color: #3e2723;
+
+    border: 1px solid #e5d5c4;
+    border-radius: 24px;
+
+    box-shadow: 0 15px 50px rgba(62, 39, 35, 0.18);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+
+/* Fondo detrás de la ventana */
+
+.coffi-modal::backdrop {
+    background-color: rgba(125, 105, 87, 0.35);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+
+/* Animación de apertura */
+
+.coffi-modal[open] {
+    animation: coffiModalEntrance 0.3s ease-out both;
+}
+
+@keyframes coffiModalEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* Contenido interior de la ventana */
+
+.coffi-modal-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 30px;
+
+    gap: 16px;
+
+    isolation: isolate;
+}
+
+
+/* Ocultar elementos que todavía no se utilizan */
+
+.coffi-modal [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   21. BOTÓN PARA CERRAR LA VENTANA
+========================================= */
+
+.modal-close {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: #5d4037;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background-color 0.25s;
+
+    z-index: 5;
+}
+
+.modal-close:hover {
+    background-color: #f1e8dc;
+}
+
+
+/* =========================================
+   22. MASCOTA ORIGINAL DE COFFI
+========================================= */
+
+.modal-mascot-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    height: 120px;
+
+    margin-top: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #f8eee1,
+        #efddc6
+    );
+
+    border-radius: 50%;
+}
+
+.modal-mascot {
+    width: 110px;
+    height: 110px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   23. TÍTULOS Y DESCRIPCIONES
+========================================= */
+
+.modal-title {
+    color: #3e2723;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    line-height: 1.3;
+    text-align: center;
+
+    margin: 0;
+}
+
+.modal-description {
+    color: #5d4037;
+
+    font-size: 16px;
+    line-height: 1.6;
+
+    text-align: center;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   24. RESUMEN DE LA RECOMPENSA
+========================================= */
+
+.modal-reward-summary {
+    width: 100%;
+
+    padding: 20px;
+
+    background-color: #f1e8dc;
+
+    border: 1px solid #e5d5c4;
+    border-radius: 16px;
+
+    box-sizing: border-box;
+}
+
+
+/* Información del producto seleccionado */
+
+.modal-product {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.modal-product-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    background-color: #fffaf4;
+
+    border-radius: 14px;
+
+    font-size: 34px;
+
+    flex-shrink: 0;
+}
+
+.modal-product-information {
+    min-width: 0;
+}
+
+.modal-product-information h3 {
+    color: #3e2723;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    margin: 0 0 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.modal-product-information p {
+    color: #5d4037;
+
+    font-size: 15px;
+
+    margin: 0;
+}
+
+
+/* Líneas divisorias */
+
+.modal-divider {
+    width: 100%;
+    height: 1px;
+
+    background-color: #d7c5b4;
+
+    margin: 15px 0;
+}
+
+
+/* =========================================
+   25. INFORMACIÓN DEL SALDO
+========================================= */
+
+.modal-balance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 12px 0;
+
+    font-size: 16px;
+    color: #5d4037;
+}
+
+.modal-balance-row strong {
+    color: #3e2723;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.modal-balance-row .modal-points-cost {
+    color: #795548;
+}
+
+
+/* Destacar el saldo restante */
+
+.remaining-balance {
+    margin-bottom: 0;
+
+    font-weight: 600;
+}
+
+.remaining-balance strong {
+    font-size: 22px;
+    color: #3e2723;
+}
+
+
+/* =========================================
+   26. BOTONES DE LA VENTANA
+========================================= */
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 12px;
+}
+
+
+/* Botón principal oscuro y accesible */
+
+.modal-primary-button {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px 18px;
+
+    background-color: #5d4037;
+    color: #ffffff;
+
+    border: 1px solid #5d4037;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s,
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+.modal-primary-button:not(:disabled):hover {
+    background-color: #3e2723;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(62, 39, 35, 0.15);
+}
+
+.modal-primary-button:not(:disabled):active {
+    transform: translateY(0);
+}
+
+
+/* Botón secundario */
+
+.modal-secondary-button {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 18px;
+
+    background-color: #fffaf4;
+    color: #5d4037;
+
+    border: 1px solid #795548;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.25s;
+}
+
+.modal-secondary-button:not(:disabled):hover {
+    background-color: #f1e8dc;
+}
+
+
+/* Accesibilidad mediante teclado */
+
+.coffi-modal button:focus-visible {
+    outline: 3px solid #795548;
+    outline-offset: 4px;
+}
+
+
+/* Botones bloqueados durante el canje */
+
+.coffi-modal button:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   27. ANIMACIÓN D:
+   TRANSFORMACIÓN DE PUNTOS
+========================================= */
+
+.points-transformation {
+    position: relative;
+
+    width: 100%;
+    height: 100px;
+
+    background-color: #f1e8dc;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+
+/* Contenedor de los granos */
+
+.transformation-beans {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+
+/* Diseño de los granos de café */
+
+.animated-bean,
+.confetti-bean {
+    position: absolute;
+
+    display: block;
+
+    width: 16px;
+    height: 23px;
+
+    background: linear-gradient(
+        135deg,
+        #c09269,
+        #795548
+    );
+
+    border-radius: 50%;
+}
+
+
+/* Línea central de cada grano */
+
+.animated-bean::after,
+.confetti-bean::after {
+    content: "";
+
+    position: absolute;
+
+    top: 3px;
+    bottom: 3px;
+    left: 45%;
+
+    width: 4px;
+
+    border-left: 2px solid #f5d7a1;
+    border-radius: 50%;
+}
+
+
+/* Posición inicial de los granos */
+
+.animated-bean {
+    left: 12%;
+    top: 38px;
+
+    opacity: 0;
+}
+
+.animated-bean:nth-child(1) {
+    --bean-offset: -22px;
+    --bean-delay: 0s;
+}
+
+.animated-bean:nth-child(2) {
+    --bean-offset: 20px;
+    --bean-delay: 0.08s;
+}
+
+.animated-bean:nth-child(3) {
+    --bean-offset: -10px;
+    --bean-delay: 0.16s;
+}
+
+.animated-bean:nth-child(4) {
+    --bean-offset: 12px;
+    --bean-delay: 0.24s;
+}
+
+.animated-bean:nth-child(5) {
+    --bean-offset: 0px;
+    --bean-delay: 0.32s;
+}
+
+
+/* Activar la animación al mostrar el contenedor */
+
+.points-transformation:not([hidden]) .animated-bean {
+    animation: coffiBeanTravel 0.65s ease-in-out both;
+
+    animation-delay: var(--bean-delay);
+}
+
+
+/* Movimiento de los granos hacia el producto */
+
+@keyframes coffiBeanTravel {
+
+    0% {
+        left: 12%;
+        opacity: 0;
+
+        transform:
+            translateY(var(--bean-offset))
+            rotate(25deg)
+            scale(0.8);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 78%;
+        opacity: 0;
+
+        transform:
+            translateY(0)
+            rotate(360deg)
+            scale(0.2);
+    }
+
+}
+
+
+/* Producto que recibe los puntos */
+
+.transformation-product {
+    position: absolute;
+
+    left: 80%;
+    top: 50%;
+
+    font-size: 45px;
+
+    transform: translate(-50%, -50%);
+}
+
+.points-transformation:not([hidden])
+.transformation-product {
+    animation: coffiProductPop 0.4s ease-out 0.65s both;
+}
+
+@keyframes coffiProductPop {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+}
+
+
+/* Mensaje durante el procesamiento */
+
+.modal-processing-message {
+    color: #5d4037;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    text-align: center;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   28. VENTANA DE CANJE EXITOSO
+========================================= */
+
+.success-modal {
+    background: linear-gradient(
+        180deg,
+        #fffaf4,
+        #f8f0e5
+    );
+}
+
+.success-modal .coffi-modal-content {
+    padding-top: 24px;
+}
+
+.success-title {
+    position: relative;
+
+    font-size: 32px;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   29. ANIMACIÓN A:
+   LLUVIA DE GRANOS DE CAFÉ
+========================================= */
+
+.coffee-confetti {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.confetti-bean {
+    top: -35px;
+
+    opacity: 0;
+}
+
+
+/* Posición y tiempo de cada grano */
+
+.confetti-bean:nth-child(1) {
+    left: 5%;
+    --fall-delay: 0.05s;
+}
+
+.confetti-bean:nth-child(2) {
+    left: 14%;
+    --fall-delay: 0.2s;
+}
+
+.confetti-bean:nth-child(3) {
+    left: 23%;
+    --fall-delay: 0.1s;
+}
+
+.confetti-bean:nth-child(4) {
+    left: 32%;
+    --fall-delay: 0.35s;
+}
+
+.confetti-bean:nth-child(5) {
+    left: 41%;
+    --fall-delay: 0.15s;
+}
+
+.confetti-bean:nth-child(6) {
+    left: 50%;
+    --fall-delay: 0.4s;
+}
+
+.confetti-bean:nth-child(7) {
+    left: 59%;
+    --fall-delay: 0.05s;
+}
+
+.confetti-bean:nth-child(8) {
+    left: 68%;
+    --fall-delay: 0.3s;
+}
+
+.confetti-bean:nth-child(9) {
+    left: 77%;
+    --fall-delay: 0.12s;
+}
+
+.confetti-bean:nth-child(10) {
+    left: 86%;
+    --fall-delay: 0.45s;
+}
+
+.confetti-bean:nth-child(11) {
+    left: 94%;
+    --fall-delay: 0.25s;
+}
+
+.confetti-bean:nth-child(12) {
+    left: 18%;
+    --fall-delay: 0.5s;
+}
+
+
+/* Activar la lluvia cuando se abre la ventana */
+
+.success-modal[open] .confetti-bean {
+    animation: coffiBeanRain 1.6s ease-in both;
+
+    animation-delay: var(--fall-delay);
+}
+
+@keyframes coffiBeanRain {
+
+    0% {
+        top: -35px;
+
+        opacity: 0;
+
+        transform: rotate(0deg) scale(0.8);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    75% {
+        opacity: 0.6;
+    }
+
+    100% {
+        top: 105%;
+
+        opacity: 0;
+
+        transform: rotate(420deg) scale(1);
+    }
+
+}
+
+
+/* =========================================
+   30. ANIMACIÓN B:
+   MASCOTA SALTANDO DE ALEGRÍA
+========================================= */
+
+.celebration-container {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 150px;
+}
+
+.celebration-mascot {
+    position: relative;
+
+    width: 135px;
+    height: 135px;
+
+    object-fit: contain;
+
+    z-index: 2;
+}
+
+.success-modal[open] .celebration-mascot {
+    animation: coffiHappyMascot 1.2s ease-in-out both;
+}
+
+@keyframes coffiHappyMascot {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    15% {
+        transform: translateY(3px) scale(1.06, 0.94);
+    }
+
+    35% {
+        transform: translateY(-24px) scale(0.96, 1.04);
+    }
+
+    55% {
+        transform: translateY(0) scale(1.06, 0.94);
+    }
+
+    75% {
+        transform: translateY(-12px) scale(1);
+    }
+
+}
+
+
+/* =========================================
+   31. ANIMACIÓN E:
+   DESTELLOS DE CELEBRACIÓN
+========================================= */
+
+.celebration-sparkles {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.celebration-sparkle {
+    position: absolute;
+
+    color: #b58a43;
+
+    font-size: 26px;
+
+    opacity: 0;
+}
+
+
+/* Distribución de los destellos */
+
+.celebration-sparkle:nth-child(1) {
+    top: 15%;
+    left: 15%;
+    --sparkle-delay: 0.1s;
+}
+
+.celebration-sparkle:nth-child(2) {
+    top: 5%;
+    right: 18%;
+    --sparkle-delay: 0.3s;
+}
+
+.celebration-sparkle:nth-child(3) {
+    top: 45%;
+    left: 7%;
+    --sparkle-delay: 0.5s;
+}
+
+.celebration-sparkle:nth-child(4) {
+    top: 50%;
+    right: 7%;
+    --sparkle-delay: 0.2s;
+}
+
+.celebration-sparkle:nth-child(5) {
+    bottom: 5%;
+    left: 22%;
+    --sparkle-delay: 0.6s;
+}
+
+.celebration-sparkle:nth-child(6) {
+    bottom: 10%;
+    right: 22%;
+    --sparkle-delay: 0.4s;
+}
+
+.success-modal[open] .celebration-sparkle {
+    animation: coffiSparkle 1.1s ease-out both;
+
+    animation-delay: var(--sparkle-delay);
+}
+
+@keyframes coffiSparkle {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-30deg);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(1.25) rotate(15deg);
+    }
+
+    70% {
+        opacity: 0.9;
+        transform: scale(0.9) rotate(25deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(45deg);
+    }
+
+}
+
+
+/* =========================================
+   32. RESUMEN DEL CANJE EXITOSO
+========================================= */
+
+.success-reward-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 20px;
+
+    background-color: #f1e8dc;
+
+    border: 1px solid #e5d5c4;
+    border-radius: 16px;
+
+    box-sizing: border-box;
+
+    gap: 10px;
+}
+
+.success-product-icon {
+    font-size: 45px;
+}
+
+.success-reward-summary h3 {
+    color: #3e2723;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    text-align: center;
+
+    margin: 0;
+}
+
+.success-reward-summary p {
+    color: #5d4037;
+
+    font-size: 16px;
+
+    text-align: center;
+
+    margin: 0;
+}
+
+
+/* Indicador de canje exitoso */
+
+.success-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    color: #42643b;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.success-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    background-color: #dce9d7;
+
+    border-radius: 50%;
+
+    font-size: 19px;
+}
+
+
+/* Nuevo saldo disponible */
+
+.success-balance {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.success-balance strong {
+    color: #3e2723;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   33. MENSAJES FINALES
+========================================= */
+
+.demo-redemption-notice {
+    color: #5d4037;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    text-align: center;
+
+    margin: 0;
+}
+
+.success-farewell {
+    color: #5d4037;
+
+    font-size: 16px;
+    font-style: italic;
+
+    text-align: center;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   34. ADAPTACIÓN A CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+
+    /* Tamaño general de las ventanas */
+
+    .coffi-modal {
+        width: calc(100% - 24px);
+        max-width: 360px;
+
+        max-height: 94vh;
+        max-height: 94dvh;
+
+        border-radius: 18px;
+
+        overflow-y: auto;
+    }
+
+
+    /* Reducir espacios interiores */
+
+    .coffi-modal-content {
+        padding: 14px 16px;
+        gap: 9px;
+    }
+
+
+    /* Botón para cerrar */
+
+    .modal-close {
+        top: 5px;
+        right: 5px;
+
+        width: 44px;
+        height: 44px;
+
+        font-size: 26px;
+    }
+
+
+    /* Mascota de confirmación */
+
+    .modal-mascot-container {
+        width: 85px;
+        height: 85px;
+
+        margin-top: 0;
+    }
+
+    .modal-mascot {
+        width: 75px;
+        height: 75px;
+    }
+
+
+    /* Títulos y descripciones */
+
+    .modal-title {
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .modal-description {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+
+    /* Resumen de la recompensa */
+
+    .modal-reward-summary,
+    .success-reward-summary {
+        padding: 12px;
+
+        border-radius: 12px;
+    }
+
+    .modal-product {
+        gap: 10px;
+    }
+
+    .modal-product-information h3 {
+        font-size: 18px;
+    }
+
+    .modal-product-information p {
+        font-size: 15px;
+    }
+
+    .modal-product-icon {
+        width: 42px;
+        height: 42px;
+
+        font-size: 25px;
+    }
+
+
+    /* Información de puntos */
+
+    .modal-divider {
+        margin: 9px 0;
+    }
+
+    .modal-balance-row {
+        font-size: 16px;
+
+        margin: 8px 0;
+        gap: 5px;
+    }
+
+    .remaining-balance strong {
+        font-size: 20px;
+    }
+
+
+    /* Botones */
+
+    .modal-actions {
+        gap: 8px;
+    }
+
+    .modal-primary-button {
+        min-height: 48px;
+
+        padding: 10px 12px;
+
+        font-size: 17px;
+    }
+
+    .modal-secondary-button {
+        min-height: 48px;
+
+        padding: 10px 12px;
+
+        font-size: 16px;
+    }
+
+
+    /* Animación de transformación de puntos */
+
+    .points-transformation {
+        height: 75px;
+    }
+
+    .animated-bean {
+        top: 26px;
+    }
+
+    .transformation-product {
+        font-size: 35px;
+    }
+
+    .modal-processing-message {
+        font-size: 16px;
+    }
+
+
+    /* Ventana de celebración */
+
+    .success-modal .coffi-modal-content {
+        padding-top: 14px;
+    }
+
+    .celebration-container {
+        height: 100px;
+    }
+
+    .celebration-mascot {
+        width: 85px;
+        height: 85px;
+    }
+
+    .celebration-sparkle {
+        font-size: 20px;
+    }
+
+    .success-title {
+        font-size: 26px;
+    }
+
+
+    /* Resumen del canje exitoso */
+
+    .success-reward-summary {
+        gap: 6px;
+    }
+
+    .success-product-icon {
+        font-size: 32px;
+    }
+
+    .success-reward-summary h3 {
+        font-size: 20px;
+    }
+
+    .success-status {
+        font-size: 16px;
+    }
+
+    .success-balance strong {
+        font-size: 24px;
+    }
+
+    .success-balance .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+
+    /* Mensajes finales */
+
+    .demo-redemption-notice {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .success-farewell {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+}
+
+/* =========================================
+   35. ACCESIBILIDAD DE LAS ANIMACIONES
+========================================= */
+
+/*
+   Si el usuario tiene activada la opción
+   de reducir movimiento en su dispositivo,
+   se desactivarán las animaciones.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .coffi-modal,
+    .coffi-modal *,
+    .coffi-modal::backdrop {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+    .coffee-confetti,
+    .celebration-sparkles,
+    .transformation-beans {
+        display: none;
+    }
+
+    .modal-primary-button:not(:disabled):hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   36. AJUSTE DE VENTANAS EN COMPUTADORA
+========================================= */
+
+@media (min-width: 481px) {
+
+    /* Dimensiones generales de la ventana */
+
+    .coffi-modal {
+        max-width: 420px;
+        max-height: 92vh;
+        max-height: 92dvh;
+    }
+
+
+    /* Espaciado interior */
+
+    .coffi-modal-content {
+        padding: 18px 22px;
+        gap: 10px;
+    }
+
+
+    /* Mascota de confirmación */
+
+    .modal-mascot-container {
+        width: 90px;
+        height: 90px;
+        margin-top: 0;
+    }
+
+    .modal-mascot {
+        width: 80px;
+        height: 80px;
+    }
+
+
+    /* Títulos y descripción */
+
+    .modal-title {
+        font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .modal-description {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+
+    /* Resumen de la recompensa */
+
+    .modal-reward-summary,
+    .success-reward-summary {
+        padding: 14px;
+    }
+
+    .modal-product-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 28px;
+    }
+
+    .modal-divider {
+        margin: 8px 0;
+    }
+
+    .modal-balance-row {
+        margin: 8px 0;
+    }
+
+
+    /* Botones de confirmación */
+
+    .modal-actions {
+        gap: 8px;
+    }
+
+    .modal-primary-button,
+    .modal-secondary-button {
+        min-height: 48px;
+        padding: 10px 14px;
+    }
+
+
+    /* Transformación de puntos */
+
+    .points-transformation {
+        height: 75px;
+    }
+
+    .animated-bean {
+        top: 26px;
+    }
+
+    .transformation-product {
+        font-size: 35px;
+    }
+
+
+    /* Ventana de celebración */
+
+    .success-modal .coffi-modal-content {
+        padding-top: 18px;
+    }
+
+    .celebration-container {
+        height: 110px;
+    }
+
+    .celebration-mascot {
+        width: 95px;
+        height: 95px;
+    }
+
+    .success-title {
+        font-size: 26px;
+    }
+
+
+    /* Resumen del canje exitoso */
+
+    .success-reward-summary {
+        gap: 6px;
+    }
+
+    .success-product-icon {
+        font-size: 35px;
+    }
+
+    .success-balance strong {
+        font-size: 24px;
+    }
+
+    .success-balance .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+
+/* =========================================
+   37. EVITAR EL CRECIMIENTO DURANTE EL CANJE
+========================================= */
+
+/* Ocultar los botones mientras se ejecuta
+   la animación de transformación de puntos */
+
+#confirmRewardModal:has(
+    .points-transformation:not([hidden])
+) .modal-actions {
+    display: none;
+}
+
+
+/* Mantener compacta la animación */
+
+#confirmRewardModal .points-transformation {
+    height: 65px;
+    flex-shrink: 0;
+}
+
+
+/* Centrar los granos dentro de la animación */
+
+#confirmRewardModal .animated-bean {
+    top: 21px;
+}
+
+
+/* Mensaje durante el procesamiento */
+
+#confirmRewardModal .modal-processing-message {
+    font-size: 15px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+
+/* =========================================
+   38. AJUSTE DEL SALTO DE LA MASCOTA
+========================================= */
+
+/* Reservar espacio para el salto */
+
+.success-modal .celebration-container {
+    padding-top: 16px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+
+/* Evitar que la mascota salga de su espacio */
+
+.success-modal .celebration-mascot {
+    flex-shrink: 0;
+}
+
+
+/* Salto más pequeño y controlado */
+
+@keyframes coffiHappyMascot {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    15% {
+        transform: translateY(2px) scale(1.04, 0.96);
+    }
+
+    35% {
+        transform: translateY(-12px) scale(0.98, 1.02);
+    }
+
+    55% {
+        transform: translateY(0) scale(1.04, 0.96);
+    }
+
+    75% {
+        transform: translateY(-6px) scale(1);
+    }
+
+}
+
+
+/* =========================================
+   39. MASCOTA EN LA ESQUINA DE CELEBRACIÓN
+========================================= */
+
+/* Colocar la mascota en la esquina superior derecha */
+
+.success-modal .celebration-container {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    width: 65px;
+    height: 65px;
+
+    padding: 0;
+
+    pointer-events: none;
+}
+
+
+/* Tamaño de la mascota */
+
+.success-modal .celebration-mascot {
+    width: 60px;
+    height: 60px;
+
+    object-fit: contain;
+}
+
+
+/* Reservar espacio junto al título */
+
+.success-modal .success-title {
+    width: 100%;
+
+    min-height: 65px;
+
+    padding-right: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+
+/* Ajustar los destellos a la mascota */
+
+.success-modal .celebration-sparkle {
+    font-size: 14px;
+}
+
+
+/* Adaptación a celulares */
+
+@media (max-width: 480px) {
+
+    .success-modal .celebration-container {
+        top: 12px;
+        right: 22px;
+
+        width: 55px;
+        height: 55px;
+    }
+
+    .success-modal .celebration-mascot {
+        width: 50px;
+        height: 50px;
+    }
+
+    .success-modal .success-title {
+        min-height: 55px;
+        padding-right: 0px;
+
+        font-size: 24px;
+    }
+
+}
+
+/* =========================================
+   40. AJUSTE FINAL DE LA CELEBRACIÓN
+========================================= */
+
+/* Reducir espacios verticales */
+
+.success-modal .coffi-modal-content {
+    gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+
+/* Reducir el espacio ocupado por el título */
+
+.success-modal .success-title {
+    min-height: 50px;
+}
+
+
+/* Compactar el resumen de la recompensa */
+
+.success-modal .success-reward-summary {
+    padding: 12px;
+    gap: 5px;
+}
+
+
+/* Reducir los espacios de las líneas divisorias */
+
+.success-modal .modal-divider {
+    margin: 5px 0;
+}
+
+
+/* Agrandar ligeramente la mascota en computadora */
+
+@media (min-width: 481px) {
+
+    .success-modal .celebration-mascot {
+        width: 70px;
+        height: 70px;
+    }
+
+}

@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COFFI | Historial de compras</title>
+
+    <!-- Estilos originales de COFFI -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- Estilos exclusivos del historial -->
+    <link rel="stylesheet" href="../css/historial.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- MENÚ LATERAL ORIGINAL -->
+        <aside class="sidebar">
+
+            <!-- Logo de COFFI -->
+            <div class="sidebar-logo">
+                <img src="../assets/images/logo-coffi.png" alt="Logo de COFFI">
+                <h2>COFFI</h2>
+            </div>
+
+            <!-- Información del estudiante -->
+            <div class="student-sidebar">
+
+                <div class="student-avatar">
+                    <span>👤</span>
+                </div>
+
+                <div class="student-info">
+                    <h3>Estudiante</h3>
+                    <p>Instituto Tecnológico de Aguascalientes</p>
+                </div>
+
+            </div>
+
+            <!-- Navegación principal -->
+            <nav class="sidebar-navigation">
+
+                <p class="menu-title">MENÚ PRINCIPAL</p>
+
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="historial.html" class="menu-item active">
+                    <span class="menu-icon">🧾</span>
+                    <span>Historial</span>
+                </a>
+
+                <a href="recompensas.html" class="menu-item">
+                    <span class="menu-icon">🎁</span>
+                    <span>Recompensas</span>
+                </a>
+                
+                <a href="cafeterias.html" class="menu-item">
+                    <span class="menu-icon">☕</span>
+                    <span>Cafeterías</span>
+                </a>
+
+                <a href="perfil.html" class="menu-item">
+
+                    <span class="menu-icon">👤</span>
+
+                    <span>Mi perfil</span>
+
+                </a>
+
+            </nav>
+
+            <!-- Cerrar sesión -->
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="menu-item logout">
+                    <span class="menu-icon">🚪</span>
+                    <span>Cerrar sesión</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content history-page">
+
+            <!-- ENCABEZADO -->
+            <header class="dashboard-header">
+
+                <div class="welcome-text">
+                    <h1>Mi historial de compras</h1>
+                    <p>Consulta tus compras y los puntos que has acumulado en COFFI.</p>
+                </div>
+
+                <div class="header-date">
+                    <span>☕</span>
+                    <p>¡Cada compra cuenta!</p>
+                </div>
+
+            </header>
+
+
+            <!-- TARJETAS DE INFORMACIÓN -->
+            <section class="stats-section history-summary">
+
+                <!-- COMPRAS REALIZADAS -->
+                <article class="stat-card purchases-card">
+
+                    <div class="stat-icon purchases-icon"
+                         aria-label="Taza de café y croissant">
+
+                        <span class="mini-cup">
+                            <span class="mini-coffee"></span>
+                        </span>
+
+                        <span class="croissant-art"></span>
+
+                    </div>
+
+                    <div class="stat-information">
+                        <p>Compras realizadas</p>
+                        <h2 id="historyTotalPurchases">0</h2>
+                        <span>Compras registradas</span>
+                    </div>
+
+                </article>
+
+
+                <!-- PUNTOS ACUMULADOS -->
+                <article class="stat-card points-card">
+
+                    <div class="stat-icon bean-icon"
+                         aria-label="Grano de café">
+
+                        <span class="bean-art"></span>
+
+                    </div>
+
+                    <div class="stat-information">
+                        <p>Puntos acumulados</p>
+                        <h2 id="historyTotalPoints">0</h2>
+                        <span>Puntos obtenidos por compras</span>
+                    </div>
+
+                </article>
+
+
+                <!-- ÚLTIMA COMPRA -->
+                <article class="stat-card last-purchase-card">
+
+                    <div class="stat-icon last-purchase-icon"
+                         aria-label="Taza de café">
+
+                        <span class="mini-cup">
+                            <span class="mini-coffee"></span>
+                        </span>
+
+                    </div>
+
+                    <div class="stat-information">
+                        <p>Última compra</p>
+                        <h2 id="lastPurchase">Sin compras</h2>
+                        <span>Tu visita más reciente</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- HISTORIAL DE COMPRAS -->
+            <section class="activity-section history-section">
+
+                <div class="section-heading history-heading">
+
+                    <div>
+                        <h2>Mi actividad reciente</h2>
+
+                        <p class="history-description">
+                            Aquí encontrarás el registro de tus compras.
+                        </p>
+                    </div>
+
+                    <!-- FILTRO DE COMPRAS -->
+                    <div class="history-filter">
+
+                        <label for="purchaseFilter">Filtrar:</label>
+
+                        <select id="purchaseFilter">
+                            <option value="all">Todas las compras</option>
+                            <option value="today">Hoy</option>
+                            <option value="week">Esta semana</option>
+                            <option value="month">Este mes</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LISTA DE COMPRAS -->
+                <div class="purchase-list" id="purchaseList">
+
+                    <!-- Las compras se agregarán con JavaScript -->
+
+                </div>
+
+
+                <!-- ESTADO SIN COMPRAS -->
+                <div class="activity-empty empty-history" id="emptyHistory">
+
+                    <div class="empty-icon">☕</div>
+
+                    <h3>¡Aquí aparecerán tus compras!</h3>
+
+                    <p>
+                        Cuando realices compras en las cafeterías
+                        participantes, podrás consultar aquí tu actividad.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PIE DE PÁGINA ORIGINAL -->
+            <footer class="dashboard-footer">
+
+                <p>COFFI © 2026 | Sistema de fidelización</p>
+                <p>Hecho para la comunidad del ITA ☕</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript del historial -->
+    <script src="../js/api.js"></script>
+    <script src="../js/sesion.js"></script>
+    <script src="../js/historial.js"></script>
+
+</body>
+</html>
